@@ -323,7 +323,7 @@
   <section class="column" aria-labelledby="method">
     <h2 id="method">Method: Harnessed RSI</h2>
     <p>We used the same research loop as in our <a href="https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/">earlier work with SGLang-Omni</a>. This time, the agent had a Playbook to edit. Each round, it chose six Dev pairs for a closer look, compared the Playbook’s picks with the actual winners, and revised the rules. A separate evaluator then tried the new Playbook on every pair. The researcher got the Dev predictions back, along with the actual winners. Hidden test scores stayed with us.</p>
-    <p>A campaign tells FunPlus which ad won. The Playbook gives its creative team a way to carry a lesson from that campaign into the next one. A designer can read a rule, use it to shortlist ads worth testing, and revisit it when new results come in. FunPlus could build up that knowledge with a model it could already use. With Opus 5.5’s weights fixed, ten Clean Dev revisions took hidden test accuracy from 45% to 77%. After the baseline run, those ten rounds of research and evaluation cost about $128 in API charges.</p>
+    <p>Every campaign leaves FunPlus with a record of which ads drew more viewers into the game. The Playbook puts that experience to work on the next creative brief. Designers can use its rules to choose which ads to test, then refine those rules as new results come in. We built the Playbook with an off-the-shelf model. With Opus 5.5’s weights fixed, ten revisions on Clean Dev raised hidden test accuracy from 45% to 77%. Those ten rounds of research and evaluation cost about $128 in API charges after the baseline run.</p>
   </section>
 
   <figure class="media">
