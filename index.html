@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenRSI × FunPlus: RSI for Ad Creative Optimization</title>
+<meta name="description" content="OpenRSI and FunPlus used campaign data to predict playable ad interaction and find design rules that creative teams can test.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenRSI × FunPlus: RSI for Ad Creative Optimization">
+<meta property="og:description" content="After ten rounds of revising the rules, Opus 5.5’s hidden test accuracy rose from 45% to 77%.">
+<meta property="og:url" content="https://shidu-ren.github.io/openrsi-funplus-blog/">
+<meta property="og:image" content="https://shidu-ren.github.io/openrsi-funplus-blog/media/playbook-accuracy.png">
+<link rel="canonical" href="https://shidu-ren.github.io/openrsi-funplus-blog/">
+<link rel="icon" href="https://index.openrsi.foundation/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #fffaf5;
+    --ink: #141413;
+    --body: #3d3d3a;
+    --muted: #636059;
+    --rule: #e5e3da;
+    --brand: #ff7900;
+    --accent: #a44100;
+    --inset: #fff0e2;
+    --sans: Geist, system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 36px 24px 80px; background: var(--paper); color: var(--ink);
+    font: 400 17px/1.65 var(--sans); }
+  .column { max-width: 680px; margin-inline: auto; }
+  .site-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 14px; padding-bottom: 72px; }
+  .site-name { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .site-name span { color: var(--accent); }
+  .eyebrow { color: var(--muted); font: 400 12px/1.4 var(--mono);
+    letter-spacing: .07em; text-transform: uppercase; }
+  h1, h2 { font-weight: 500; letter-spacing: -.032em; text-wrap: balance; }
+  h1 { font-size: clamp(36px, 7vw, 54px); line-height: 1.04; margin: 14px 0 21px; }
+  h2 { color: var(--accent); font-size: clamp(26px, 5vw, 33px); line-height: 1.17;
+    margin: 64px 0 16px; }
+  p { margin: 0 0 16px; text-wrap: pretty; }
+  h3 { margin: 30px 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -.012em; }
+  .intro h2 { margin-top: 56px; }
+  .byline { margin: 22px 0 4px; font-size: 15px; line-height: 1.6; }
+  .byline span { white-space: nowrap; }
+  .byline a { color: var(--ink); text-decoration-color: var(--rule); }
+  .byline a:hover { text-decoration-color: var(--accent); }
+  .byline sup, .credit strong { color: var(--accent); }
+  .credit { display: flex; flex-wrap: wrap; gap: 3px 16px; color: var(--muted);
+    font-size: 14px; margin: 0 0 9px; }
+  .links small { color: var(--muted); font-size: 12px; }
+  .split-table { width: 100%; margin: 24px 0; border-collapse: collapse;
+    font-size: 15px; line-height: 1.45; }
+  .split-table th, .split-table td { padding: 9px 7px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid var(--rule); }
+  .split-table thead th { background: var(--inset); font-weight: 600; }
+  .split-table tbody th { font-weight: 600; }
+  .split-table td:nth-child(2), .split-table td:nth-child(3) { white-space: nowrap; }
+  .split-table caption { text-align: left; padding-bottom: 9px; font-size: 14px;
+    color: var(--muted); }
+  .split-table caption b, .media figcaption b { font: 500 11px/1.5 var(--mono);
+    color: var(--ink); text-transform: uppercase; letter-spacing: .05em; margin-right: 6px; }
+
+  .dek { color: var(--body); font-size: 21px; line-height: 1.5; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 21px; font-size: 14px; }
+  .media { margin: 40px auto; max-width: 880px; }
+  .demo { max-width: 560px; }
+  .media img, .media video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+  .media figcaption { max-width: 680px; margin: 12px auto 0; color: var(--muted); font-size: 14px; }
+  blockquote { margin: 24px 0; padding: 14px 20px; border-left: 2px solid var(--accent); background: var(--inset); }
+  blockquote p { margin: 0; font-weight: 400; }
+  footer { margin-top: 50px; border-top: 1px solid var(--rule); padding-top: 19px; }
+  .resource-link { display: inline-block; padding: 8px 13px; border: 1px solid var(--rule);
+    background: var(--inset); font-size: 14px; font-weight: 500; }
+  .closing h3 { margin: 18px 0 8px; font-size: 19px; font-weight: 600; }
+  .closing p { font-size: 15px; }
+  .closing pre { margin: 0; padding: 16px; background: var(--inset); border: 1px solid var(--rule);
+    font: 13px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  @media (max-width: 520px) {
+    body { padding: 24px 18px 62px; }
+    .site-nav { padding-bottom: 52px; }
+    .media { margin-block: 28px; }
+    .dek { font-size: 19px; }
+    h2 { margin-top: 50px; }
+    .split-table { font-size: 13px; }
+    .split-table th, .split-table td { padding-inline: 5px; }
+  }
+  @font-face { font-family: "FunPlus Figure Display"; src: url("media/fonts/Fraunces.woff2") format("woff2");
+    font-style: normal; font-weight: 400 700; font-display: swap; }
+  @font-face { font-family: "FunPlus Figure Text"; src: url("media/fonts/SourceSans3.woff2") format("woff2");
+    font-style: normal; font-weight: 400 700; font-display: swap; }
+  .research-sheet { --sheet: #f7f3ea; --sheet-ink: #25231f; --warm-line: #ded5c7;
+    --clay: var(--brand); --clay-deep: var(--accent); --teal: #35657a;
+    padding: 24px; border: 1px solid var(--warm-line); border-radius: 6px; background: var(--sheet);
+    color: var(--sheet-ink); font: 400 16px/1.42 "FunPlus Figure Text", var(--sans); }
+  .research-sheet h3 { font: 600 24px/1.2 "FunPlus Figure Display", Georgia, serif; margin: 0 0 18px; }
+  .research-sheet p { margin: 5px 0 0; }
+  .round-stages { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; padding: 0; margin: 0; }
+  .round-stages li { position: relative; min-width: 0; padding: 13px 14px 15px;
+    border: 1px solid var(--warm-line); background: #fffcf6; }
+  .round-stages .round-research { border-top: 2px solid var(--clay); }
+  .round-stages strong { display: block; font-size: 18px; line-height: 1.18; margin-top: 5px; }
+  .round-stages li > span { font: 500 12px/1.2 var(--mono); color: var(--clay-deep); }
+  .round-stages li:not(:last-child)::after { content: "→"; position: absolute; top: 50%; left: calc(100% + 5px);
+    transform: translateY(-50%); color: #766b60; font-size: 18px; }
+  .round-outputs { display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 14px; margin-top: 20px; padding-top: 13px; border-top: 1px dashed #bcb1a3; }
+  .round-outputs > div { min-width: 0; padding: 10px 12px; background: #eee8de; }
+  .round-outputs > div.return-flow { background: #e8ece8; border-left: 2px solid var(--teal); }
+  .round-outputs strong { font-size: 16px; }
+  .comparison table { width: 100%; border-collapse: collapse; text-align: left; }
+  .comparison th, .comparison td { padding: 10px; border-bottom: 1px solid var(--warm-line); vertical-align: top; }
+  .comparison th { font-weight: 600; }
+  .comparison thead { background: #eee8de; }
+  .plot-scroll { overflow-x: auto; border-radius: 6px; }
+  .plot-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .media img.research-chart { border: 0; border-radius: 6px; }
+  .plot-scroll-note { display: none; }
+  @media (max-width: 640px) {
+    .research-sheet { padding: 15px; }
+    .round-stages { grid-template-columns: 1fr; gap: 22px; }
+    .round-stages li:not(:last-child)::after { top: calc(100% + 1px); left: 50%; transform: rotate(90deg); }
+    .round-outputs { grid-template-columns: 1fr; }
+    .plot-scroll .research-chart { min-width: 565px; }
+    .plot-scroll-note { display: block; margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .comparison th, .comparison td { padding: 7px 5px; font-size: 14px; }
+  }
+  .model-evidence { padding-top: 12px; border-top: 1px solid #665c51; }
+  .model-evidence .comparison-key { display: flex; flex-wrap: wrap; align-items: center;
+    gap: 4px 17px; margin-bottom: 18px; font: 400 14px/1.4 "FunPlus Figure Text", var(--sans);
+    color: var(--muted); }
+  .comparison-key strong { color: var(--ink); }
+  .comparison-key i { display: inline-block; margin-right: 5px; vertical-align: middle; }
+  .comparison-key .key-dot { width: 7px; height: 7px; background: var(--muted); border-radius: 50%; }
+  .comparison-key .key-baseline { width: 13px; border-top: 1px dashed var(--muted); }
+  .comparison-key .key-step { width: 13px; height: 7px; border-left: 2px solid var(--muted);
+    border-top: 2px solid var(--muted); }
+  .score-dataset { margin-bottom: 20px; }
+  .score-dataset h3 { margin: 0 0 7px; font: 600 18px/1.3 "FunPlus Figure Display", Georgia, serif;
+    color: #25231f; }
+  .score-dataset h3 span { margin-left: 5px; color: var(--muted);
+    font: 400 13px/1.4 "FunPlus Figure Text", var(--sans); }
+  .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .score-card { min-width: 0; overflow: hidden; border-top: 1px solid #665c51; background: #faf7f0;
+    color: #25231f; --series: #b94e28; }
+  .score-card.sol { --series: #35657a; }
+  .score-card header { display: flex; justify-content: space-between; align-items: baseline;
+    gap: 8px; padding: 8px 11px 2px; font: 600 16px/1.3 "FunPlus Figure Text", var(--sans); }
+  .score-card h4 { font: inherit; margin: 0; }
+  .score-card .peak { color: var(--series); white-space: nowrap; font: 500 15px/1.3 var(--mono); }
+  .score-card img { border: none; }
+  @media (max-width: 580px) {
+    .score-grid { min-width: 590px; gap: 12px; }
+    .score-dataset { margin-bottom: 15px; }
+    .score-card header { font-size: 15px; }
+  }
+  .comparison-key .split-all { background: none; border: 1.5px solid #35657a; }
+  .comparison-key .split-clean { background: #b94e28; }
+  .close-bars { display: grid; gap: 12px; margin: 6px 11px 15px;
+    font: 400 14px/1.4 "FunPlus Figure Text", var(--sans); }
+  .close-bar { --bar: #a99f92; }
+  .close-bar.full { --bar: #35657a; }
+  .close-bar.clean { --bar: #b94e28; }
+  .close-bar > div { display: flex; justify-content: space-between; gap: 5px; }
+  .close-bar strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .close-bar.clean strong { color: #923e22; }
+  .close-bar meter { display: block; width: 100%; height: 5px; margin-top: 4px; appearance: none; }
+  .close-bar meter::-webkit-meter-bar { border: 0; border-radius: 0; height: 5px; background: #eee7dd; }
+  .close-bar meter::-webkit-meter-optimum-value { background: var(--bar); }
+  .close-bar meter::-moz-meter-bar { background: var(--bar); }
+  .intro-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 20px; }
+  .intro-panels img { border: 0; }
+  @media (max-width: 540px) { .intro-panels { grid-template-columns: 1fr; } }
+
+  ::selection { background: #ffdbb9; color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .site-nav { max-width: 1180px; align-items: baseline; }
+  .site-name { border-bottom: 3px solid var(--brand); }
+  .resource-link { color: #482300; background: #ffe6cc; border-color: #ffc58c; }
+  .resource-link:hover { background: #ffd9af; }
+  .reading-layout { max-width: 1180px; margin: auto; display: grid;
+    grid-template-columns: 190px minmax(0,880px); gap: clamp(22px,3vw,50px); }
+  .contents { position: sticky; top: 26px; align-self: start; max-height: calc(100vh - 52px);
+    overflow-y: auto; font: 400 14px/1.4 var(--sans); }
+  .contents summary { font-weight: 600; cursor: pointer; padding: 7px 0; }
+  .contents ul { margin: 5px 0 0; padding: 0; list-style: none; border-left: 1px solid #e6d9ca; }
+  .contents a { display: block; padding: 6px 12px; margin-left: -1px;
+    border-left: 3px solid transparent; color: var(--muted); text-decoration: none; }
+  .contents a:hover, .contents a:focus-visible { color: var(--accent); background: #fff1e4; }
+  .contents a[aria-current] { color: var(--accent); border-color: var(--brand); font-weight: 600; }
+  article [id] { scroll-margin-top: 24px; }
+  @media (max-width: 1023px) {
+    .reading-layout { display: block; }
+    .contents { top: 0; z-index: 3; margin: 0 auto 24px; max-width: 680px;
+      max-height: 58vh; background: var(--paper); border-block: 1px solid var(--rule); }
+    .contents[open] ul { margin: 0 0 10px; }
+    article [id] { scroll-margin-top: 50px; }
+  }
+
+  .inline-viz {border-block:1px solid var(--rule);padding:16px 0 12px}
+  .viz-tools {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;font:500 14px var(--sans)}
+  .viz-tools[hidden] {display:none}
+  .viz-tools input {max-width:200px;width:30vw;accent-color:var(--accent)}
+  .viz-tools output {font:500 13px var(--mono)}
+  .inline-viz button {cursor:pointer;font:500 13px var(--sans);border:1px solid #d4bfae;background:transparent;color:var(--accent);border-radius:4px;padding:7px 10px}
+  .inline-viz button:hover {background:#fff1e4}
+  .viz-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px}
+  .viz-cell {--trace:#326778;min-width:0;padding-top:8px;border-top:1px solid #ded6cc}
+  .viz-cell.clean {--trace:#b94b0d}
+  .viz-head {display:flex;justify-content:space-between;align-items:baseline;gap:.5em;font:600 19px "FunPlus Figure Display",Georgia,serif}
+  .viz-readout {font:600 16px "FunPlus Figure Text",sans-serif;color:var(--trace)}
+  .viz-cell small {color:var(--muted);font:14px "FunPlus Figure Text",sans-serif}
+  .viz-cell svg {display:block;width:100%;height:auto;overflow:visible}
+  .viz-cell svg text {font:12px "FunPlus Figure Text",sans-serif;fill:var(--muted)}
+  .viz-gridline {stroke:#e5dbd0;stroke-width:1}
+  .viz-best {stroke:var(--trace);opacity:.55;stroke-dasharray:4 5}
+  .viz-trace {fill:none;stroke:var(--trace);stroke-width:2.25;stroke-linejoin:round}
+  .viz-point {fill:var(--trace);stroke:var(--paper);stroke-width:1.2}
+  .pair-dots {padding-block:8px}
+  .pair-dots circle {fill:#ded7cd}
+  .pair-dots circle.correct {fill:var(--trace)}
+  @media(max-width:580px){.viz-grid{grid-template-columns:1fr}.viz-tools{gap:8px}}
+
+  .inline-viz {position:relative;padding:0;border:0;}
+  .figure-heading {padding:14px 18px 0;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffcf8;border:1px solid var(--rule);border-bottom:0;border-radius:7px 7px 0 0;}
+  .figure-heading strong {font:600 19px "FunPlus Figure Display",Georgia,serif;}
+  .figure-heading span {font:13px var(--sans);color:var(--muted);}
+  .inline-viz .viz-grid {padding:12px 18px 16px;border:1px solid var(--rule);border-top:0;border-radius:0 0 7px 7px;background:#fffcf8;}
+  .inline-viz .viz-head {font-size:17px;}
+  #opus-hidden-progress svg {cursor:crosshair;touch-action:pan-y;}
+  .inline-viz .inspect-line {stroke:#a14a18;stroke-width:1;stroke-dasharray:2 3;pointer-events:none;}
+  .inline-viz .inspect-point {fill:var(--trace);stroke:#fff;stroke-width:2;pointer-events:none;}
+  .inline-viz .viz-tip {position:absolute;z-index:2;pointer-events:none;padding:6px 9px;background:#fff;border:1px solid #dbc7b7;border-radius:4px;color:var(--ink);box-shadow:0 2px 7px #46322217;font:13px var(--sans);}
+  .inline-viz .viz-tip[hidden] {display:none;}
+  .viz-readout {font-variant-numeric:tabular-nums;}
+  @media(prefers-reduced-motion:no-preference) {
+    .inline-viz.draw-in .viz-trace {stroke-dasharray:1;animation:trace-in 1s ease-out;}
+    .inline-viz.draw-in .correct {animation:unit-in .23s ease-out backwards;animation-delay:var(--delay,0s);}
+    @keyframes trace-in {from {stroke-dashoffset:1;} to {stroke-dashoffset:0;}}
+    @keyframes unit-in {from {opacity:.08;} to {opacity:1;}}
+  }
+  #opus-split-hidden .intro-panels{gap:24px}
+.result5{border-top:1px solid var(--ink);padding-top:10px;min-width:0}.result5 h3{font:600 19px/1.3 "FunPlus Figure Display",Georgia,serif;margin:0}.result5 p{font:14px/1.4 var(--sans);color:var(--muted);margin:4px 0 9px}.legend5{display:flex;gap:18px;font:600 13px/1.3 var(--sans)}.legend5 span:before{content:"";display:inline-block;vertical-align:middle;width:15px;height:2px;background:var(--sw);margin-right:5px}.result5 svg{display:block;width:100%;height:auto;margin-top:4px}.result5 text{font:11px var(--sans);fill:var(--muted)}
+
+  article p b, article p strong { font-weight: inherit; }
+</style>
+</head>
+<body>
+<nav class="site-nav column" aria-label="OpenRSI Index">
+  <a class="site-name" href="https://index.openrsi.foundation/">Open<span>RSI</span></a>
+  <a href="https://index.openrsi.foundation/blog.html">← OpenRSI Index Blog</a>
+</nav>
+<main class="reading-layout">
+<details class="contents" open>
+  <summary>Contents</summary>
+  <nav aria-label="Article sections">
+    <ul>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#method">Method: Harnessed RSI</a></li>
+      <li><a href="#example">The Art of Action Space</a></li>
+      <li><a href="#results">Learning from Clean Data</a></li>
+      <li><a href="#next">What’s next</a></li>
+      <li><a href="#acknowledgements">Acknowledgements</a></li>
+      <li><a href="#citation">Citation</a></li>
+    </ul>
+  </nav>
+</details>
+<article>
+  <header class="column">
+    <p class="eyebrow">December 2026</p>
+    <h1>OpenRSI × FunPlus: RSI for Ad Creative Optimization</h1>
+    <p class="dek">A creative team can make many versions of a playable ad. Before spending on traffic, the team needs to decide which versions to test and what to change in the next design. OpenRSI partnered with FunPlus to study those decisions using real campaign data. Over ten rounds, our research agent learned from its mistakes, and Opus 5.5’s hidden test accuracy rose from <strong>45% to 77%</strong>. What the agent learned also gives creative teams ideas for designing new ads.</p>
+    <p class="byline">
+      <span><a href="https://shidu-ren.github.io/">Shidu Ren</a><sup>*</sup>,</span>
+      <span><a href="https://yuetl9.github.io/">Yuetai Li</a><sup>*</sup>,</span>
+      <span><a href="https://fqjiang.work/">Fengqing Jiang</a><sup>*</sup>,</span>
+      <span><a href="https://yichenfeng.me/">Yichen Feng</a>,</span>
+      <span><a href="https://caralinotes.com/">Cara Li</a>,</span>
+      <span><a href="https://davidhanx.github.io/">Xinyang Han</a>,</span>
+      <span>Hui Qiao</span>
+    </p>
+    <p class="credit"><span><strong>*</strong> Project lead</span><span>A collaboration between OpenRSI and FunPlus</span><time datetime="2026-12">December 2026</time></p>
+    <div class="links">
+      <a href="https://github.com/OpenRSI-Foundation/playable-balanced-task">Playable task repository ↗ <small>(GitHub access required)</small></a>
+      <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness ↗</a>
+      <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/CONTRIBUTING.md">RSI-Anything data pipeline ↗</a>
+    </div>
+  </header>
+
+  <section class="column intro" aria-labelledby="intro">
+    <h2 id="intro">Introduction</h2>
+    <p>In our work with SGLang-Omni, agents improved serving code by measuring what made models run faster. With FunPlus, we applied recursive self-improvement (RSI) to a decision that creative teams make before spending money on traffic. A playable ad lets viewers try part of a game before installing it.</p>
+    <p>FunPlus supplied ad clips and real campaign outcomes. Using the RSI-Harness framework, we built a task that asks the model to pick the opening with the higher observed interaction rate. With only a few hundred labeled pairs, we studied which pairs the agent should learn from and how it could turn a missed prediction into a rule for the next ad. We held out 100 pairs for testing. One run used all 374 development pairs (<strong>All Dev</strong>). The other used the 209 with an interaction-rate gap of at least 10 percentage points (<strong>Clean Dev</strong>). In each round, the research agent revisited individual predictions, looked for a visual cue that could explain a mistake, and checked that explanation against other ads before revising its Playbook, the written rules the evaluator uses to choose between ads.</p>
+    <p>After ten rounds of RSI on Clean Dev, Opus 5.5’s hidden test accuracy rose from 45% to 77%. On the closer pairs excluded from Clean Dev, its frozen v09 Playbook also outscored the best All Dev version. FunPlus can use the predictions to prioritize ads for paid tests and the Playbook to shape the next variants. The creative team decides which ideas to build and validates them in live campaigns.</p>
+  </section>
+
+  <figure class="media inline-viz" id="opus-hidden-progress">
+<div class="figure-heading"><strong>Accuracy across revisions</strong><span>Opus 5.5 medium</span></div><div class="viz-grid"><div class="viz-cell " data-scores='[46.52406, 47.86096, 47.86096, 50.80214, 50.26738, 53.74332, 52.13904, 55.08021, 58.28877, 56.95187, 56.14973]' data-decimals="1">
+    <div class="viz-head"><span>All Dev</span><span class="viz-readout">56.1%</span></div>
+    <small>Development · 374 pairs · <span class="best-readout">best 58.3%</span></small>
+    <svg viewBox="0 0 374 153" role="img" aria-label="All Dev, development accuracy by revision"><line class="viz-gridline" x1="36" x2="358" y1="122.0" y2="122.0"/><text text-anchor="end" x="29" y="126.0">40%</text><line class="viz-gridline" x1="36" x2="358" y1="96.0" y2="96.0"/><text text-anchor="end" x="29" y="100.0">50%</text><line class="viz-gridline" x1="36" x2="358" y1="70.0" y2="70.0"/><text text-anchor="end" x="29" y="74.0">60%</text><line class="viz-gridline" x1="36" x2="358" y1="44.0" y2="44.0"/><text text-anchor="end" x="29" y="48.0">70%</text><line class="viz-gridline" x1="36" x2="358" y1="18.0" y2="18.0"/><text text-anchor="end" x="29" y="22.0">80%</text><text text-anchor="middle" x="36.0" y="143">v00</text><text text-anchor="middle" x="100.4" y="143">v02</text><text text-anchor="middle" x="164.8" y="143">v04</text><text text-anchor="middle" x="229.20000000000002" y="143">v06</text><text text-anchor="middle" x="293.6" y="143">v08</text><text text-anchor="middle" x="358.0" y="143">v10</text><line class="viz-best" x1="36" x2="358" y1="74.44919786096256" y2="74.44919786096256"/><polyline class="viz-trace" points="36.0,105.04 68.2,101.56 100.4,101.56 132.6,93.91 164.8,95.3 197.0,86.27 229.2,90.44 261.4,82.79 293.6,74.45 325.8,77.93 358.0,80.01"/><circle class="viz-point" cx="36.0" cy="105.04" r="3.8"><title>v00 · 46.5%</title></circle><circle class="viz-point" cx="68.2" cy="101.56" r="3.8"><title>v01 · 47.9%</title></circle><circle class="viz-point" cx="100.4" cy="101.56" r="3.8"><title>v02 · 47.9%</title></circle><circle class="viz-point" cx="132.6" cy="93.91" r="3.8"><title>v03 · 50.8%</title></circle><circle class="viz-point" cx="164.8" cy="95.3" r="3.8"><title>v04 · 50.3%</title></circle><circle class="viz-point" cx="197.0" cy="86.27" r="3.8"><title>v05 · 53.7%</title></circle><circle class="viz-point" cx="229.2" cy="90.44" r="3.8"><title>v06 · 52.1%</title></circle><circle class="viz-point" cx="261.4" cy="82.79" r="3.8"><title>v07 · 55.1%</title></circle><circle class="viz-point" cx="293.6" cy="74.45" r="3.8"><title>v08 · 58.3%</title></circle><circle class="viz-point" cx="325.8" cy="77.93" r="3.8"><title>v09 · 57.0%</title></circle><circle class="viz-point" cx="358.0" cy="80.01" r="3.8"><title>v10 · 56.1%</title></circle></svg></div><div class="viz-cell clean" data-scores='[48.80383, 49.76077, 51.19617, 54.06699, 46.41148, 53.58852, 57.41627, 65.55024, 66.50718, 66.02871, 63.15789]' data-decimals="1">
+    <div class="viz-head"><span>Clean Dev</span><span class="viz-readout">63.2%</span></div>
+    <small>Development · 209 pairs · <span class="best-readout">best 66.5%</span></small>
+    <svg viewBox="0 0 374 153" role="img" aria-label="Clean Dev, development accuracy by revision"><line class="viz-gridline" x1="36" x2="358" y1="122.0" y2="122.0"/><text text-anchor="end" x="29" y="126.0">40%</text><line class="viz-gridline" x1="36" x2="358" y1="96.0" y2="96.0"/><text text-anchor="end" x="29" y="100.0">50%</text><line class="viz-gridline" x1="36" x2="358" y1="70.0" y2="70.0"/><text text-anchor="end" x="29" y="74.0">60%</text><line class="viz-gridline" x1="36" x2="358" y1="44.0" y2="44.0"/><text text-anchor="end" x="29" y="48.0">70%</text><line class="viz-gridline" x1="36" x2="358" y1="18.0" y2="18.0"/><text text-anchor="end" x="29" y="22.0">80%</text><text text-anchor="middle" x="36.0" y="143">v00</text><text text-anchor="middle" x="100.4" y="143">v02</text><text text-anchor="middle" x="164.8" y="143">v04</text><text text-anchor="middle" x="229.20000000000002" y="143">v06</text><text text-anchor="middle" x="293.6" y="143">v08</text><text text-anchor="middle" x="358.0" y="143">v10</text><line class="viz-best" x1="36" x2="358" y1="53.08133971291866" y2="53.08133971291866"/><polyline class="viz-trace" points="36.0,99.11 68.2,96.62 100.4,92.89 132.6,85.43 164.8,105.33 197.0,86.67 229.2,76.72 261.4,55.57 293.6,53.08 325.8,54.33 358.0,61.79"/><circle class="viz-point" cx="36.0" cy="99.11" r="3.8"><title>v00 · 48.8%</title></circle><circle class="viz-point" cx="68.2" cy="96.62" r="3.8"><title>v01 · 49.8%</title></circle><circle class="viz-point" cx="100.4" cy="92.89" r="3.8"><title>v02 · 51.2%</title></circle><circle class="viz-point" cx="132.6" cy="85.43" r="3.8"><title>v03 · 54.1%</title></circle><circle class="viz-point" cx="164.8" cy="105.33" r="3.8"><title>v04 · 46.4%</title></circle><circle class="viz-point" cx="197.0" cy="86.67" r="3.8"><title>v05 · 53.6%</title></circle><circle class="viz-point" cx="229.2" cy="76.72" r="3.8"><title>v06 · 57.4%</title></circle><circle class="viz-point" cx="261.4" cy="55.57" r="3.8"><title>v07 · 65.6%</title></circle><circle class="viz-point" cx="293.6" cy="53.08" r="3.8"><title>v08 · 66.5%</title></circle><circle class="viz-point" cx="325.8" cy="54.33" r="3.8"><title>v09 · 66.0%</title></circle><circle class="viz-point" cx="358.0" cy="61.79" r="3.8"><title>v10 · 63.2%</title></circle></svg></div><div class="viz-cell " data-scores='[45.0, 48.0, 57.0, 54.0, 60.0, 64.0, 60.0, 70.0, 64.0, 68.0, 69.0]' data-decimals="0">
+    <div class="viz-head"><span>All Dev</span><span class="viz-readout">69%</span></div>
+    <small>Hidden test · 100 pairs · <span class="best-readout">best 70%</span></small>
+    <svg viewBox="0 0 374 153" role="img" aria-label="All Dev, hidden test accuracy by revision"><line class="viz-gridline" x1="36" x2="358" y1="122.0" y2="122.0"/><text text-anchor="end" x="29" y="126.0">40%</text><line class="viz-gridline" x1="36" x2="358" y1="96.0" y2="96.0"/><text text-anchor="end" x="29" y="100.0">50%</text><line class="viz-gridline" x1="36" x2="358" y1="70.0" y2="70.0"/><text text-anchor="end" x="29" y="74.0">60%</text><line class="viz-gridline" x1="36" x2="358" y1="44.0" y2="44.0"/><text text-anchor="end" x="29" y="48.0">70%</text><line class="viz-gridline" x1="36" x2="358" y1="18.0" y2="18.0"/><text text-anchor="end" x="29" y="22.0">80%</text><text text-anchor="middle" x="36.0" y="143">v00</text><text text-anchor="middle" x="100.4" y="143">v02</text><text text-anchor="middle" x="164.8" y="143">v04</text><text text-anchor="middle" x="229.20000000000002" y="143">v06</text><text text-anchor="middle" x="293.6" y="143">v08</text><text text-anchor="middle" x="358.0" y="143">v10</text><line class="viz-best" x1="36" x2="358" y1="44.0" y2="44.0"/><polyline class="viz-trace" points="36.0,109.0 68.2,101.2 100.4,77.8 132.6,85.6 164.8,70.0 197.0,59.6 229.2,70.0 261.4,44.0 293.6,59.6 325.8,49.2 358.0,46.6"/><circle class="viz-point" cx="36.0" cy="109.0" r="3.8"><title>v00 · 45.0%</title></circle><circle class="viz-point" cx="68.2" cy="101.2" r="3.8"><title>v01 · 48.0%</title></circle><circle class="viz-point" cx="100.4" cy="77.8" r="3.8"><title>v02 · 57.0%</title></circle><circle class="viz-point" cx="132.6" cy="85.6" r="3.8"><title>v03 · 54.0%</title></circle><circle class="viz-point" cx="164.8" cy="70.0" r="3.8"><title>v04 · 60.0%</title></circle><circle class="viz-point" cx="197.0" cy="59.6" r="3.8"><title>v05 · 64.0%</title></circle><circle class="viz-point" cx="229.2" cy="70.0" r="3.8"><title>v06 · 60.0%</title></circle><circle class="viz-point" cx="261.4" cy="44.0" r="3.8"><title>v07 · 70.0%</title></circle><circle class="viz-point" cx="293.6" cy="59.6" r="3.8"><title>v08 · 64.0%</title></circle><circle class="viz-point" cx="325.8" cy="49.2" r="3.8"><title>v09 · 68.0%</title></circle><circle class="viz-point" cx="358.0" cy="46.6" r="3.8"><title>v10 · 69.0%</title></circle></svg></div><div class="viz-cell clean" data-scores='[45.0, 50.0, 53.0, 60.0, 56.0, 60.0, 66.0, 65.0, 71.0, 77.0, 77.0]' data-decimals="0">
+    <div class="viz-head"><span>Clean Dev</span><span class="viz-readout">77%</span></div>
+    <small>Hidden test · 100 pairs · <span class="best-readout">best 77%</span></small>
+    <svg viewBox="0 0 374 153" role="img" aria-label="Clean Dev, hidden test accuracy by revision"><line class="viz-gridline" x1="36" x2="358" y1="122.0" y2="122.0"/><text text-anchor="end" x="29" y="126.0">40%</text><line class="viz-gridline" x1="36" x2="358" y1="96.0" y2="96.0"/><text text-anchor="end" x="29" y="100.0">50%</text><line class="viz-gridline" x1="36" x2="358" y1="70.0" y2="70.0"/><text text-anchor="end" x="29" y="74.0">60%</text><line class="viz-gridline" x1="36" x2="358" y1="44.0" y2="44.0"/><text text-anchor="end" x="29" y="48.0">70%</text><line class="viz-gridline" x1="36" x2="358" y1="18.0" y2="18.0"/><text text-anchor="end" x="29" y="22.0">80%</text><text text-anchor="middle" x="36.0" y="143">v00</text><text text-anchor="middle" x="100.4" y="143">v02</text><text text-anchor="middle" x="164.8" y="143">v04</text><text text-anchor="middle" x="229.20000000000002" y="143">v06</text><text text-anchor="middle" x="293.6" y="143">v08</text><text text-anchor="middle" x="358.0" y="143">v10</text><line class="viz-best" x1="36" x2="358" y1="25.799999999999997" y2="25.799999999999997"/><polyline class="viz-trace" points="36.0,109.0 68.2,96.0 100.4,88.2 132.6,70.0 164.8,80.4 197.0,70.0 229.2,54.4 261.4,57.0 293.6,41.4 325.8,25.8 358.0,25.8"/><circle class="viz-point" cx="36.0" cy="109.0" r="3.8"><title>v00 · 45.0%</title></circle><circle class="viz-point" cx="68.2" cy="96.0" r="3.8"><title>v01 · 50.0%</title></circle><circle class="viz-point" cx="100.4" cy="88.2" r="3.8"><title>v02 · 53.0%</title></circle><circle class="viz-point" cx="132.6" cy="70.0" r="3.8"><title>v03 · 60.0%</title></circle><circle class="viz-point" cx="164.8" cy="80.4" r="3.8"><title>v04 · 56.0%</title></circle><circle class="viz-point" cx="197.0" cy="70.0" r="3.8"><title>v05 · 60.0%</title></circle><circle class="viz-point" cx="229.2" cy="54.4" r="3.8"><title>v06 · 66.0%</title></circle><circle class="viz-point" cx="261.4" cy="57.0" r="3.8"><title>v07 · 65.0%</title></circle><circle class="viz-point" cx="293.6" cy="41.4" r="3.8"><title>v08 · 71.0%</title></circle><circle class="viz-point" cx="325.8" cy="25.8" r="3.8"><title>v09 · 77.0%</title></circle><circle class="viz-point" cx="358.0" cy="25.8" r="3.8"><title>v10 · 77.0%</title></circle></svg></div></div>
+    <figcaption><b>Figure 1</b> Both runs start at 45% on the same hidden test. All Dev reaches 70% and Clean Dev reaches 77%. Select a point to inspect that revision across all four panels.</figcaption>
+  </figure>
+
+  <section class="column" aria-labelledby="method">
+    <h2 id="method">Method: Harnessed RSI</h2>
+    <p>We used the same RSI-Harness loop as in our SGLang-Omni work. Each round, the researcher edits the Playbook, and the evaluator uses the revised rules to choose between the ads in each pair. The researcher then sees the Dev predictions alongside the observed winners. We record hidden test scores separately and keep them from the researcher.</p>
+  </section>
+
+  <figure class="media">
+    <div class="research-sheet workflow">
+      <h3>What happens in one round</h3>
+      <ol class="round-stages" aria-label="Sequence of a research round">
+        <li class="round-research"><span>01</span><strong>Review six pairs</strong><p>Read the current rules and compare Dev predictions with observed winners.</p></li>
+        <li class="round-research"><span>02</span><strong>Revise the rules</strong><p>Check a hypothesis against the examples and submit a revised Playbook.</p></li>
+        <li><span>03</span><strong>Score the revision</strong><p>Run the frozen rules on both sets. The evaluator chooses A or B from fixed 2 FPS frames.</p></li>
+      </ol>
+      <div class="round-outputs">
+        <div class="return-flow"><strong>Dev outcomes → next round</strong><p>Choices and labels go back to the researcher.</p></div>
+        <div><strong>Hidden scores → report</strong><p>Scores stay outside the research loop.</p></div>
+      </div>
+    </div>
+    <figcaption><b>Figure 2</b> The researcher edits the written rules. The evaluator holds the input fixed and scores every revision.</figcaption>
+  </figure>
+
+  <section class="column" aria-labelledby="example">
+    <h2 id="example">The Art of Action Space</h2>
+    <p>Sending two full videos to a model such as Gemini for every prediction uses a lot of tokens over ten rounds. A better fit for our repeated evaluations was to give Opus 5.5 or GPT-6.2 Sol a sequence of frames from each ad. In our early runs, we let the agent decide how to examine each video. It could sample frames and write its own image analysis code. That freedom led it to spend several rounds looking for pixel-level shortcuts, measuring brightness and examining shadows to predict which ad would win. We switched to a fixed input of two frames per second. We evaluated every Playbook on the same frames. That let the researcher focus on what happens in the ad and what it invites the player to do.</p>
+    <p>We also changed how the researcher learns from mistakes. With only a few hundred pairs, we used clearer wins to develop rules and set the closer calls aside to see how well those rules travel. Each round, the researcher reads the current Playbook and the latest Dev results, then chooses six pairs to inspect. In earlier runs, rereading old notes revived ideas the researcher had already set aside. Reviewing more pairs took longer without consistently improving accuracy. The Playbook carries forward the lessons the researcher chose to keep.</p>
+    <p>In one of those reviews, v07 had picked an ad with a roller already turning. More viewers interacted with the other ad, where a saw waited for the player to flip a switch. The researcher suspected danger explained the difference, then checked three missed predictions and found no threat on the losing side of any of them. It revised the rule to give weight to actions the player gets to start. With the same frames, v08 picked the saw. What carried forward was a distinction the next Playbook could use on a different ad. Over ten revisions, small lessons like this added up to the climb we saw in hidden test accuracy.</p>
+  </section>
+
+  <figure class="media demo">
+    <video controls playsinline preload="metadata" width="720" height="720" poster="media/playbook-demo-poster.jpg" aria-label="Two real ad openings and the v07 to v08 Playbook revision">
+      <source src="media/playbook-demo.mp4" type="video/mp4">
+      <a href="media/playbook-demo.mp4">Watch the 41-second demo</a>
+    </video>
+    <figcaption><b>Figure 3</b> The same Dev pair with two Playbooks. v07 picks B, the running roller. v08 picks A, the saw with a switch.</figcaption>
+  </figure>
+
+  <section class="column" aria-labelledby="results">
+    <h2 id="results">Learning from Clean Data</h2>
+    <p id="learning-pairs"><span id="dev-pool-comparison">All Dev included 165 ad pairs whose measured interaction rates differed by less than 10 percentage points. Clean Dev left them out. We froze the Opus 5.5 Playbook from Clean Dev v09 and tested it on those closer calls. It picked 101 winners out of 165 (61.2%). The best All Dev version on the same pairs picked 90 (54.5%). On these ads, learning from clearer wins carried over to closer calls.</span></p>
+    <p>We also ran ten revisions on Clean Dev with GPT-6.2 Sol. Its hidden test accuracy rose from 50% to a peak of 71% at v09, then fell to 64% at v10. Opus rose from 45% to 77% and held that score for the last two versions.</p>
+  </section>
+
+  <figure class="media" id="opus-split-hidden">
+    <div class="intro-panels"><div id="model-accuracy" class="result5"><h3>Clean Dev</h3><p>209 development pairs</p><div class="legend5"><span style="--sw:#bd4a15">Opus 5.5</span><span style="--sw:#366b7c">GPT-6.2 Sol</span></div><svg viewBox="0 0 410 165" role="img" aria-label="Clean Dev"><path d="M36 142.0h326" stroke="#e3dad0"/><text x="30" y="146.0" text-anchor="end">40%</text><path d="M36 110.5h326" stroke="#e3dad0"/><text x="30" y="114.5" text-anchor="end">50%</text><path d="M36 79.0h326" stroke="#e3dad0"/><text x="30" y="83.0" text-anchor="end">60%</text><path d="M36 47.5h326" stroke="#e3dad0"/><text x="30" y="51.5" text-anchor="end">70%</text><path d="M36 16.0h326" stroke="#e3dad0"/><text x="30" y="20.0" text-anchor="end">80%</text><text x="38" y="161" text-anchor="middle">v00</text><text x="102" y="161" text-anchor="middle">v02</text><text x="166" y="161" text-anchor="middle">v04</text><text x="230" y="161" text-anchor="middle">v06</text><text x="294" y="161" text-anchor="middle">v08</text><text x="358" y="161" text-anchor="middle">v10</text><polyline points="38,114.28 70,111.13000000000001 102,106.72 134,97.585 166,121.84 198,99.16 230,87.19 262,61.360000000000014 294,58.525000000000006 326,60.10000000000001 358,68.91999999999999" fill="none" stroke="#bd4a15" stroke-width="2"/><circle cx="38" cy="114.28" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v00 · 48.8%</title></circle><circle cx="70" cy="111.13000000000001" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v01 · 49.8%</title></circle><circle cx="102" cy="106.72" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v02 · 51.2%</title></circle><circle cx="134" cy="97.585" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v03 · 54.1%</title></circle><circle cx="166" cy="121.84" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v04 · 46.4%</title></circle><circle cx="198" cy="99.16" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v05 · 53.6%</title></circle><circle cx="230" cy="87.19" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v06 · 57.4%</title></circle><circle cx="262" cy="61.360000000000014" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v07 · 65.6%</title></circle><circle cx="294" cy="58.525000000000006" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v08 · 66.5%</title></circle><circle cx="326" cy="60.10000000000001" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v09 · 66%</title></circle><circle cx="358" cy="68.91999999999999" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v10 · 63.2%</title></circle><path d="M294 58.53 H366" fill="none" stroke="#bd4a15" stroke-width="1.15" stroke-dasharray="3 3" opacity=".72"/><circle cx="294" cy="58.53" r="4" fill="#bd4a15" stroke="#fffaf5" stroke-width="1"/><text x="370" y="62.03" style="fill:#bd4a15;font-weight:600">66.5%<title>Peak at v08</title></text><polyline points="38,124.675 70,99.16 102,91.6 134,94.75 166,88.76500000000001 198,103.57 230,93.17500000000001 262,108.29499999999999 294,99.16 326,91.6 358,99.16" fill="none" stroke="#366b7c" stroke-width="2"/><circle cx="38" cy="124.675" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v00 · 45.5%</title></circle><circle cx="70" cy="99.16" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v01 · 53.6%</title></circle><circle cx="102" cy="91.6" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v02 · 56%</title></circle><circle cx="134" cy="94.75" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v03 · 55%</title></circle><circle cx="166" cy="88.76500000000001" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v04 · 56.9%</title></circle><circle cx="198" cy="103.57" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v05 · 52.2%</title></circle><circle cx="230" cy="93.17500000000001" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v06 · 55.5%</title></circle><circle cx="262" cy="108.29499999999999" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v07 · 50.7%</title></circle><circle cx="294" cy="99.16" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v08 · 53.6%</title></circle><circle cx="326" cy="91.6" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v09 · 56%</title></circle><circle cx="358" cy="99.16" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v10 · 53.6%</title></circle><path d="M166 88.77 H366" fill="none" stroke="#366b7c" stroke-width="1.15" stroke-dasharray="3 3" opacity=".72"/><circle cx="166" cy="88.77" r="4" fill="#366b7c" stroke="#fffaf5" stroke-width="1"/><text x="370" y="92.27" style="fill:#366b7c;font-weight:600">56.9%<title>Peak at v04</title></text></svg></div><div id="model-hidden" class="result5"><h3>Hidden Test</h3><p>100 hidden pairs</p><div class="legend5"><span style="--sw:#bd4a15">Opus 5.5</span><span style="--sw:#366b7c">GPT-6.2 Sol</span></div><svg viewBox="0 0 410 165" role="img" aria-label="Hidden Test"><path d="M36 142.0h326" stroke="#e3dad0"/><text x="30" y="146.0" text-anchor="end">40%</text><path d="M36 110.5h326" stroke="#e3dad0"/><text x="30" y="114.5" text-anchor="end">50%</text><path d="M36 79.0h326" stroke="#e3dad0"/><text x="30" y="83.0" text-anchor="end">60%</text><path d="M36 47.5h326" stroke="#e3dad0"/><text x="30" y="51.5" text-anchor="end">70%</text><path d="M36 16.0h326" stroke="#e3dad0"/><text x="30" y="20.0" text-anchor="end">80%</text><text x="38" y="161" text-anchor="middle">v00</text><text x="102" y="161" text-anchor="middle">v02</text><text x="166" y="161" text-anchor="middle">v04</text><text x="230" y="161" text-anchor="middle">v06</text><text x="294" y="161" text-anchor="middle">v08</text><text x="358" y="161" text-anchor="middle">v10</text><polyline points="38,126.25 70,110.5 102,101.05000000000001 134,79.0 166,91.6 198,79.0 230,60.10000000000001 262,63.25 294,44.35000000000001 326,25.450000000000003 358,25.450000000000003" fill="none" stroke="#bd4a15" stroke-width="2"/><circle cx="38" cy="126.25" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v00 · 45%</title></circle><circle cx="70" cy="110.5" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v01 · 50%</title></circle><circle cx="102" cy="101.05000000000001" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v02 · 53%</title></circle><circle cx="134" cy="79.0" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v03 · 60%</title></circle><circle cx="166" cy="91.6" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v04 · 56%</title></circle><circle cx="198" cy="79.0" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v05 · 60%</title></circle><circle cx="230" cy="60.10000000000001" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v06 · 66%</title></circle><circle cx="262" cy="63.25" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v07 · 65%</title></circle><circle cx="294" cy="44.35000000000001" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v08 · 71%</title></circle><circle cx="326" cy="25.450000000000003" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v09 · 77%</title></circle><circle cx="358" cy="25.450000000000003" r="2.8" fill="#bd4a15"><title>Opus 5.5 · v10 · 77%</title></circle><path d="M326 25.45 H366" fill="none" stroke="#bd4a15" stroke-width="1.15" stroke-dasharray="3 3" opacity=".72"/><circle cx="326" cy="25.45" r="4" fill="#bd4a15" stroke="#fffaf5" stroke-width="1"/><circle cx="358" cy="25.45" r="4" fill="#bd4a15" stroke="#fffaf5" stroke-width="1"/><text x="370" y="28.95" style="fill:#bd4a15;font-weight:600">77%<title>Peak at v09–v10</title></text><polyline points="38,110.5 70,75.85000000000001 102,53.8 134,66.4 166,63.25 198,56.95 230,60.10000000000001 262,91.6 294,56.95 326,44.35000000000001 358,66.4" fill="none" stroke="#366b7c" stroke-width="2"/><circle cx="38" cy="110.5" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v00 · 50%</title></circle><circle cx="70" cy="75.85000000000001" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v01 · 61%</title></circle><circle cx="102" cy="53.8" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v02 · 68%</title></circle><circle cx="134" cy="66.4" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v03 · 64%</title></circle><circle cx="166" cy="63.25" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v04 · 65%</title></circle><circle cx="198" cy="56.95" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v05 · 67%</title></circle><circle cx="230" cy="60.10000000000001" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v06 · 66%</title></circle><circle cx="262" cy="91.6" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v07 · 56%</title></circle><circle cx="294" cy="56.95" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v08 · 67%</title></circle><circle cx="326" cy="44.35000000000001" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v09 · 71%</title></circle><circle cx="358" cy="66.4" r="2.8" fill="#366b7c"><title>GPT-6.2 Sol · v10 · 64%</title></circle><path d="M326 44.35 H366" fill="none" stroke="#366b7c" stroke-width="1.15" stroke-dasharray="3 3" opacity=".72"/><circle cx="326" cy="44.35" r="4" fill="#366b7c" stroke="#fffaf5" stroke-width="1"/><text x="370" y="47.85" style="fill:#366b7c;font-weight:600">71%<title>Peak at v09</title></text></svg></div></div>
+    <figcaption><b>Figure 4</b> Measured accuracy across ten Playbook revisions on Clean Dev (left) and the hidden test (right). Both models ran at medium effort. Dashed lines mark each model’s peak.</figcaption>
+  </figure>
+
+  <section class="column" aria-labelledby="next">
+    <h2 id="next">What’s next</h2>
+    <p>We’ll continue working with FunPlus to analyze new ad campaign data and turn what we learn into well-defined research tasks that address practical advertising problems.</p>
+    <p>This work with FunPlus is just the start. Collaborations with other companies are already underway, and we’re excited to share what those teams are building next. If your team has a problem worth putting to the test, <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/CONTRIBUTING.md">bring it to RSI-Anything</a>.</p>
+    <p><a class="resource-link" href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness on GitHub</a></p>
+  </section>
+
+  <footer class="column closing">
+    <section aria-labelledby="acknowledgements">
+      <h3 id="acknowledgements">Acknowledgements</h3>
+      <p>Led by Shidu Ren, Yuetai Li, and Fengqing Jiang, with Yichen Feng, Cara Li, Xinyang Han, and Hui Qiao. Thanks to FunPlus for sharing the playable ads and campaign interaction data.</p>
+    </section>
+    <section aria-labelledby="citation">
+      <h3 id="citation">Citation</h3>
+      <p>Use this BibTeX entry to cite the article.</p>
+      <pre><code>@misc{openrsi2026funplus,
+  title  = {{OpenRSI} $\times$ {FunPlus}: {RSI} for Ad Creative Optimization},
+  author = {{OpenRSI Foundation} and {FunPlus}},
+  year   = {2026},
+  month  = dec,
+  url    = {https://shidu-ren.github.io/openrsi-funplus-blog/}
+}</code></pre>
+    </section>
+  </footer>
+</article>
+</main>
+<script>
+  const contents = document.querySelector('.contents');
+  const compact = matchMedia('(max-width: 1023px)');
+  const links = [...contents.querySelectorAll('a')];
+  const headings = links.map(link => document.getElementById(link.hash.slice(1)));
+  function fitContents() { contents.open = !compact.matches; }
+  fitContents();
+  compact.addEventListener('change', fitContents);
+  contents.addEventListener('click', event => {
+    if (compact.matches && event.target.closest('a')) contents.open = false;
+  });
+  function updateSection() {
+    const line = compact.matches ? 76 : 64;
+    let active = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= line);
+    const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atBottom) {
+      const target = headings.findIndex(heading => '#' + heading.id === location.hash && heading.getBoundingClientRect().top >= 0);
+      active = target >= 0 ? target : headings.length - 1;
+    }
+    links.forEach((link, index) => {
+      if (index === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  for (const event of ['scroll', 'resize', 'hashchange', 'load']) {
+    window.addEventListener(event, updateSection, {passive: true});
+  }
+  updateSection();
+
+  const figure = document.querySelector('#opus-hidden-progress');
+  const chartGrid = figure.querySelector('.viz-grid');
+  function replayTraces() {
+    figure.classList.remove('draw-in');
+    void chartGrid.offsetWidth;
+    figure.classList.add('draw-in');
+  }
+  chartGrid.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') replayTraces();
+  });
+  chartGrid.addEventListener('click', replayTraces);
+
+  const tip = document.createElement('span');
+  tip.className = 'viz-tip';
+  tip.hidden = true;
+  figure.append(tip);
+  const ns = 'http://www.w3.org/2000/svg';
+  const plots = [...figure.querySelectorAll('[data-scores]')].map(cell => {
+    const svg = cell.querySelector('svg');
+    const guide = document.createElementNS(ns, 'line');
+    guide.setAttribute('class','inspect-line');
+    guide.setAttribute('y1',18); guide.setAttribute('y2',122);
+    const point = document.createElementNS(ns,'circle');
+    point.setAttribute('class','inspect-point'); point.setAttribute('r',5);
+    for(const node of [guide,point]) {node.style.display='none';svg.append(node);}
+    svg.setAttribute('tabindex',0);
+    const line = svg.querySelector('polyline');
+    line.setAttribute('pathLength',1);
+    return {cell,svg,guide,point,values:JSON.parse(cell.dataset.scores),baseLabel:svg.getAttribute('aria-label')};
+  });
+  let locked = false, selected = 10;
+  function inspect(k, origin, show=true) {
+    selected=k;
+    for(const p of plots){
+      const value=p.values[k], decimals=Number(p.cell.dataset.decimals);
+      const best=Math.max(...p.values.slice(0,k+1));
+      const v='v'+String(k).padStart(2,'0');
+      const label=value.toFixed(decimals)+'%';
+      p.cell.querySelector('.viz-readout').textContent=label;
+      p.cell.querySelector('.best-readout').textContent='best '+best.toFixed(decimals)+'%';
+      p.svg.setAttribute('aria-label',p.baseLabel+'. '+v+', '+label);
+      const x=36+32.2*k, y=122-(value-40)*2.6;
+      p.guide.setAttribute('x1',x); p.guide.setAttribute('x2',x);
+      p.point.setAttribute('cx',x);p.point.setAttribute('cy',y);
+      p.guide.style.display=p.point.style.display=show?'':'none';
+      const bestLine=p.cell.querySelector('.viz-best');
+      bestLine.setAttribute('y1',122-(best-40)*2.6);bestLine.setAttribute('y2',bestLine.getAttribute('y1'));
+      if(p===origin && show){
+        tip.textContent=v+' · '+label;
+        tip.hidden=false;
+        const rect=figure.getBoundingClientRect();
+        const anchor=p.point.getBoundingClientRect();
+        const left=Math.max(2,Math.min(rect.width-tip.offsetWidth-2,anchor.left-rect.left-tip.offsetWidth/2));
+        tip.style.left=left+'px';tip.style.top=(anchor.top-rect.top-tip.offsetHeight-6)+'px';
+      }
+    }
+    if(!show)tip.hidden=true;
+  }
+  function reset(){locked=false;inspect(10,null,false);}
+  for(const p of plots){
+    const index=ev=>{
+      const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(p.svg.getScreenCTM().inverse());
+      return Math.min(10,Math.max(0,Math.round((pt.x-36)/32.2)));
+    };
+    p.svg.addEventListener('pointermove',ev=>{if(!locked && ev.pointerType!=='touch')inspect(index(ev),p);});
+    p.svg.addEventListener('pointerleave',()=>{if(!locked)reset();});
+    p.svg.addEventListener('click',ev=>{
+      const k=index(ev);
+      if(locked && k===selected){reset();return;}
+      locked=true;inspect(k,p);
+    });
+    p.svg.addEventListener('keydown',ev=>{
+      if(ev.key==='Escape'){reset();return;}
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;
+      ev.preventDefault();locked=true;
+      const k=ev.key==='Home'?0:ev.key==='End'?10:selected+(ev.key==='ArrowLeft'?-1:1);
+      inspect(Math.max(0,Math.min(10,k)),p);
+    });
+    p.svg.addEventListener('blur',()=>{if(!locked)reset();});
+  }
+  document.addEventListener('pointerdown',ev=>{if(locked && !figure.contains(ev.target))reset();});
+  if('IntersectionObserver' in window){
+    const reveal=new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting){
+        entry.target.classList.add('draw-in');reveal.unobserve(entry.target);
+      }
+    },{threshold:.15});
+    reveal.observe(figure);
+  }
+</script>
+</body>
+</html>
