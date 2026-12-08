@@ -97,26 +97,23 @@
     font-style: normal; font-weight: 400 700; font-display: swap; }
   @font-face { font-family: "FunPlus Figure Text"; src: url("media/fonts/SourceSans3.woff2") format("woff2");
     font-style: normal; font-weight: 400 700; font-display: swap; }
-  .research-sheet { --sheet: #f7f3ea; --sheet-ink: #25231f; --warm-line: #ded5c7;
-    --clay: var(--brand); --clay-deep: var(--accent); --teal: #35657a;
-    padding: 24px; border: 1px solid var(--warm-line); border-radius: 6px; background: var(--sheet);
-    color: var(--sheet-ink); font: 400 16px/1.42 "FunPlus Figure Text", var(--sans); }
-  .research-sheet h3 { font: 600 24px/1.2 "FunPlus Figure Display", Georgia, serif; margin: 0 0 18px; }
-  .research-sheet p { margin: 5px 0 0; }
-  .round-stages { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 24px; padding: 0; margin: 0; }
-  .round-stages li { position: relative; min-width: 0; padding: 13px 14px 15px;
-    border: 1px solid var(--warm-line); background: #fffcf6; }
-  .round-stages .round-research { border-top: 2px solid var(--clay); }
-  .round-stages strong { display: block; font-size: 18px; line-height: 1.18; margin-top: 5px; }
-  .round-stages li > span { font: 500 12px/1.2 var(--mono); color: var(--clay-deep); }
-  .round-stages li:not(:last-child)::after { content: "→"; position: absolute; top: 50%; left: calc(100% + 5px);
-    transform: translateY(-50%); color: #766b60; font-size: 18px; }
-  .round-outputs { display: grid; grid-template-columns: repeat(2, 1fr);
-    gap: 14px; margin-top: 20px; padding-top: 13px; border-top: 1px dashed #bcb1a3; }
-  .round-outputs > div { min-width: 0; padding: 10px 12px; background: #eee8de; }
-  .round-outputs > div.return-flow { background: #e8ece8; border-left: 2px solid var(--teal); }
-  .round-outputs strong { font-size: 16px; }
+  #research-round { border-top: 1px solid var(--ink); padding-top: 13px; }
+  .round-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .round-head h3 { margin:0; font: 550 23px/1.25 "FunPlus Figure Display", Georgia, serif; }
+  .round-head button { font: 14px var(--sans); color:var(--accent); background:transparent;
+    border:0; padding:6px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+  .round-map { display:block; width:100%; height:auto; margin:12px 0 0; overflow:visible; }
+  .round-map text { fill:var(--ink); font: 550 23px "FunPlus Figure Display",Georgia,serif; }
+  .round-map .detail { font: 16px "FunPlus Figure Text",sans-serif; fill:var(--muted); }
+  .round-map .route-label { font: 550 16px "FunPlus Figure Text",sans-serif; }
+  .round-map path.route { fill:none; stroke:#999087; stroke-width:1.5; }
+  .round-map path.feedback { stroke:#c34e12; }
+  .round-map .feedback-label { fill:var(--accent); }
+  .round-map .pulse { fill:none; stroke:var(--ink); stroke-width:3.5; stroke-linecap:round;
+    stroke-dasharray:.08 1.2; opacity:0; pointer-events:none; }
+  .round-map .pulse.feedback { stroke:#ed661b; }
+  .round-narrow { display:none; }
+  @media(max-width:640px) { .round-wide { display:none; } .round-narrow { display:block; } }
   .comparison table { width: 100%; border-collapse: collapse; text-align: left; }
   .comparison th, .comparison td { padding: 10px; border-bottom: 1px solid var(--warm-line); vertical-align: top; }
   .comparison th { font-weight: 600; }
@@ -126,10 +123,6 @@
   .media img.research-chart { border: 0; border-radius: 6px; }
   .plot-scroll-note { display: none; }
   @media (max-width: 640px) {
-    .research-sheet { padding: 15px; }
-    .round-stages { grid-template-columns: 1fr; gap: 22px; }
-    .round-stages li:not(:last-child)::after { top: calc(100% + 1px); left: 50%; transform: rotate(90deg); }
-    .round-outputs { grid-template-columns: 1fr; }
     .plot-scroll .research-chart { min-width: 565px; }
     .plot-scroll-note { display: block; margin: 4px 0 0; color: var(--muted); font-size: 12px; }
     .comparison th, .comparison td { padding: 7px 5px; font-size: 14px; }
@@ -326,20 +319,11 @@
     <p>FunPlus didn’t need to train its own model. Using Opus 5.5, we turned campaign results into rules designers can use to choose which ads to test next. Ten Playbook revisions on Clean Dev raised hidden test accuracy from 45% to 77%. Research and evaluation for those ten rounds cost about $128 in API charges.</p>
   </section>
 
-  <figure class="media">
-    <div class="research-sheet workflow">
-      <h3>What happens in one round</h3>
-      <ol class="round-stages" aria-label="Sequence of a research round">
-        <li class="round-research"><span>01</span><strong>Review Dev examples</strong><p>Read the current rules and compare Dev predictions with observed winners.</p></li>
-        <li class="round-research"><span>02</span><strong>Revise the rules</strong><p>Check a hypothesis against the examples and submit a revised Playbook.</p></li>
-        <li><span>03</span><strong>Score the revision</strong><p>Run the frozen rules on both sets. The evaluator chooses A or B from fixed 2 FPS frames.</p></li>
-      </ol>
-      <div class="round-outputs">
-        <div class="return-flow"><strong>Dev outcomes → next round</strong><p>Choices and labels go back to the researcher.</p></div>
-        <div><strong>Hidden scores → report</strong><p>Scores stay outside the research loop.</p></div>
-      </div>
-    </div>
-    <figcaption><b>Figure 2</b> The researcher edits the written rules. The evaluator holds the input fixed and scores every revision.</figcaption>
+  <figure class="media" id="research-round">
+    <div class="round-head"><h3>One Playbook revision</h3><button type="button" hidden>Replay</button></div>
+    <svg class="round-map round-wide" viewBox="0 0 800 210" role="img" aria-label="The researcher revises the Playbook. The evaluator scores both sets. Dev predictions and winners return to the researcher. Hidden scores go to the report."><defs><marker id="round-w-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#999087"/></marker><marker id="round-w-dev" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#c34e12"/></marker></defs><text x="24" y="65" class="">Research agent</text><text x="24" y="91" class="detail">Review Dev predictions</text><text x="24" y="111" class="detail">and revise the rules.</text><text x="222" y="49" class="route-label">Revised Playbook</text><path class="route " d="M199 65 H376" marker-end="url(#round-w-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="0" d="M199 65 H376"/><text x="398" y="65" class="">Evaluator</text><text x="398" y="91" class="detail">Score both sets on</text><text x="398" y="111" class="detail">the same 2 FPS frames.</text><path class="route " d="M534 65 H616" marker-end="url(#round-w-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="1150" d="M534 65 H616"/><text x="631" y="62" class="route-label">Hidden Test</text><text x="631" y="85" class="detail">Scores for the report.</text><path class="route feedback" d="M447 126 V154 Q447 166 435 166 H83 Q71 166 71 154 V125" marker-end="url(#round-w-dev)"/><path aria-hidden="true" class="pulse feedback" pathLength="1" data-delay="1150" d="M447 126 V154 Q447 166 435 166 H83 Q71 166 71 154 V125"/><text x="144" y="194" class="route-label feedback-label">Dev predictions + observed winners</text></svg>
+    <svg class="round-map round-narrow" viewBox="0 0 330 332" role="img" aria-label="The researcher revises the Playbook. The evaluator scores both sets. Dev predictions and winners return to the researcher. Hidden scores go to the report."><defs><marker id="round-n-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#999087"/></marker><marker id="round-n-dev" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#c34e12"/></marker></defs><text x="35" y="36" class="">Research agent</text><text x="35" y="58" class="detail">Review Dev pairs and revise the rules.</text><path class="route " d="M52 70 V128" marker-end="url(#round-n-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="0" d="M52 70 V128"/><text x="69" y="105" class="route-label">Revised Playbook</text><text x="35" y="157" class="">Evaluator</text><text x="35" y="180" class="detail">Score both sets on the same frames.</text><path class="route " d="M51 192 V231 Q51 240 60 240 H89" marker-end="url(#round-n-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="1150" d="M51 192 V231 Q51 240 60 240 H89"/><text x="102" y="245" class="route-label">Hidden Test</text><text x="102" y="266" class="detail">Scores for the report.</text><path class="route feedback" d="M28 157 H18 Q9 157 9 148 V42 Q9 33 18 33 H26" marker-end="url(#round-n-dev)"/><path aria-hidden="true" class="pulse feedback" pathLength="1" data-delay="1150" d="M28 157 H18 Q9 157 9 148 V42 Q9 33 18 33 H26"/><text x="35" y="300" class="route-label feedback-label">Orange return path: Dev predictions</text><text x="35" y="320" class="detail feedback-label">and observed winners.</text></svg>
+    <figcaption><b>Figure 2</b> Each round begins with the previous Playbook and its Dev results. Hidden test scores stay with the experiment team.</figcaption>
   </figure>
 
   <section class="column" aria-labelledby="example">
@@ -397,6 +381,35 @@
 </article>
 </main>
 <script>
+(() => {
+  const figure = document.querySelector('#research-round');
+  const replay = figure.querySelector('button');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function play() {
+    if (reduced.matches) return;
+    for (const path of figure.querySelectorAll('.pulse')) {
+      path.getAnimations().forEach(animation => animation.cancel());
+      if (!path.getClientRects().length) continue;
+      path.animate([
+        { strokeDashoffset: '0.08', opacity: 0 },
+        { opacity: 1, offset: 0.1 },
+        { opacity: 1, offset: 0.9 },
+        { strokeDashoffset: '-1', opacity: 0 }
+      ], { duration: path.classList.contains('feedback') ? 2000 : 1150,
+           delay: Number(path.dataset.delay), easing: 'ease-in-out' });
+    }
+  }
+  function syncMotion() { replay.hidden = reduced.matches; }
+  syncMotion();
+  reduced.addEventListener('change', syncMotion);
+  replay.addEventListener('click', play);
+  figure.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') play(); });
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) { play(); observer.disconnect(); }
+  }, { threshold: 0.6 });
+  observer.observe(figure);
+})();
+
   const contents = document.querySelector('.contents');
   const compact = matchMedia('(max-width: 1023px)');
   const links = [...contents.querySelectorAll('a')];
