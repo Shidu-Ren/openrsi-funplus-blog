@@ -109,9 +109,11 @@
   .round-map .feedback-label { fill:var(--accent); }
   .round-map .pulse { fill:none; stroke:var(--ink); stroke-width:3.5; stroke-linecap:round;
     stroke-dasharray:.08 1.2; opacity:0; pointer-events:none; }
+  .round-map .step { font: 600 15px "FunPlus Figure Text", sans-serif; fill: var(--accent); }
+  .round-map .example { font: 600 17px "FunPlus Figure Text", sans-serif; }
   .round-map .pulse.feedback { stroke:#ed661b; }
   .round-narrow { display:none; }
-  @media(max-width:640px) { .round-wide { display:none; } .round-narrow { display:block; } }
+  @media(max-width:760px) { .round-wide { display:none; } .round-narrow { display:block; max-width:420px; margin-inline:auto; } }
   .comparison table { width: 100%; border-collapse: collapse; text-align: left; }
   .comparison th, .comparison td { padding: 10px; border-bottom: 1px solid var(--warm-line); vertical-align: top; }
   .comparison th { font-weight: 600; }
@@ -361,8 +363,66 @@
     <h3>The Playbook improves. The model stays the same.</h3>
     <p>Each round turns prediction errors into reusable creative rules, without retraining the model.</p>
     <button class="round-replay" type="button" aria-label="Replay the Playbook revision diagram">
-    <svg class="round-map round-wide" viewBox="0 0 800 210" role="img" aria-label="The researcher revises the Playbook. The evaluator scores both sets. Dev predictions and winners return to the researcher. Hidden scores go to the report."><defs><marker id="round-w-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#999087"/></marker><marker id="round-w-dev" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#c34e12"/></marker></defs><text x="24" y="65" class="">Research agent</text><text x="24" y="91" class="detail">Check missed predictions</text><text x="24" y="111" class="detail">and revise the rules.</text><text x="222" y="49" class="route-label">Revised Playbook</text><path class="route " d="M199 65 H376" marker-end="url(#round-w-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="0" d="M199 65 H376"/><text x="398" y="65" class="">Evaluator</text><text x="398" y="91" class="detail">Score both sets on</text><text x="398" y="111" class="detail">the same 2 FPS frames.</text><path class="route " d="M534 65 H616" marker-end="url(#round-w-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="1150" d="M534 65 H616"/><text x="631" y="62" class="route-label">Hidden Test</text><text x="631" y="85" class="detail">Team only.</text><path class="route feedback" d="M447 126 V154 Q447 166 435 166 H83 Q71 166 71 154 V125" marker-end="url(#round-w-dev)"/><path aria-hidden="true" class="pulse feedback" pathLength="1" data-delay="1150" d="M447 126 V154 Q447 166 435 166 H83 Q71 166 71 154 V125"/><text x="259" y="194" text-anchor="middle" class="route-label feedback-label">Dev feedback</text></svg>
-    <svg class="round-map round-narrow" viewBox="0 0 330 332" role="img" aria-label="The researcher revises the Playbook. The evaluator scores both sets. Dev predictions and winners return to the researcher. Hidden scores go to the report."><defs><marker id="round-n-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#999087"/></marker><marker id="round-n-dev" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#c34e12"/></marker></defs><text x="35" y="36" class="">Research agent</text><text x="35" y="58" class="detail">Review errors and revise the rules.</text><path class="route " d="M52 70 V128" marker-end="url(#round-n-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="0" d="M52 70 V128"/><text x="69" y="105" class="route-label">Revised Playbook</text><text x="35" y="157" class="">Evaluator</text><text x="35" y="180" class="detail">Score both sets at 2 frames per second.</text><path class="route " d="M51 192 V231 Q51 240 60 240 H89" marker-end="url(#round-n-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="1150" d="M51 192 V231 Q51 240 60 240 H89"/><text x="102" y="245" class="route-label">Hidden Test</text><text x="102" y="266" class="detail">Team only.</text><path class="route feedback" d="M28 157 H18 Q9 157 9 148 V42 Q9 33 18 33 H26" marker-end="url(#round-n-dev)"/><path aria-hidden="true" class="pulse feedback" pathLength="1" data-delay="1150" d="M28 157 H18 Q9 157 9 148 V42 Q9 33 18 33 H26"/><text x="35" y="300" class="route-label feedback-label">Dev feedback returns to the researcher</text></svg>
+      <svg class="round-map round-wide" viewBox="0 0 800 264" role="img" aria-label="The researcher reviews six Dev pairs and revises the Playbook. On the same frames, v07 picked the roller and v08 picked the saw. Dev predictions and actual winners return to the researcher. Hidden scores go only to the team.">
+        <defs>
+          <marker id="wide-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#999087"/></marker>
+          <marker id="wide-dev" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#c34e12"/></marker>
+        </defs>
+        <text x="4" y="28" class="step">Research agent</text>
+        <text x="4" y="63" class="heading">Review six Dev pairs</text>
+        <text x="4" y="93" class="detail">v07 picked the roller. The saw</text>
+        <text x="4" y="114" class="detail">had the higher interaction rate.</text>
+        <path class="route" d="M241 56 H268" marker-end="url(#wide-ink)"/>
+        <path class="pulse" aria-hidden="true" pathLength="1" data-delay="0" data-duration="650" d="M241 56 H268"/>
+        <text x="284" y="28" class="step">Research agent</text>
+        <text x="284" y="63" class="heading">Revise the Playbook</text>
+        <text x="284" y="93" class="example">Favor ads that leave the first</text>
+        <text x="284" y="115" class="example">move to the player.</text>
+        <path class="route" d="M515 56 H556" marker-end="url(#wide-ink)"/>
+        <path class="pulse" aria-hidden="true" pathLength="1" data-delay="750" data-duration="700" d="M515 56 H556"/>
+        <text x="574" y="28" class="step">Independent evaluator</text>
+        <text x="574" y="63" class="heading">Score every pair</text>
+        <text x="574" y="93" class="detail">Same frames at 2 FPS.</text>
+        <text x="574" y="114" class="example">v08 picked the saw.</text>
+        <path class="route feedback" d="M610 130 V158 Q610 170 598 170 H47 Q35 170 35 158 V130" marker-end="url(#wide-dev)"/>
+        <path class="pulse feedback" aria-hidden="true" pathLength="1" data-delay="1500" data-duration="2000" d="M610 130 V158 Q610 170 598 170 H47 Q35 170 35 158 V130"/>
+        <text x="4" y="203" class="route-label feedback-label">Dev feedback</text>
+        <text x="4" y="227" class="detail">Predictions and actual winners guide the next revision.</text>
+        <path class="route" d="M718 130 V178" marker-end="url(#wide-ink)"/>
+        <path class="pulse" aria-hidden="true" pathLength="1" data-delay="1500" data-duration="1100" d="M718 130 V178"/>
+        <text x="574" y="203" class="route-label">Hidden Test</text>
+        <text x="574" y="227" class="detail">Only the team sees the scores.</text>
+      </svg>
+      <svg class="round-map round-narrow" viewBox="0 0 330 486" role="img" aria-label="The researcher reviews six Dev pairs and revises the Playbook. On the same frames, v07 picked the roller and v08 picked the saw. Dev predictions and actual winners return to the researcher. Hidden scores go only to the team.">
+        <defs>
+          <marker id="narrow-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#999087"/></marker>
+          <marker id="narrow-dev" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#c34e12"/></marker>
+        </defs>
+        <text x="30" y="22" class="step">Research agent</text>
+        <text x="30" y="49" class="heading">Review six Dev pairs</text>
+        <text x="30" y="72" class="detail">v07 picked the roller. The saw had</text>
+        <text x="30" y="92" class="detail">the higher interaction rate.</text>
+        <path class="route" d="M42 104 V137" marker-end="url(#narrow-ink)"/>
+        <path class="pulse" aria-hidden="true" pathLength="1" data-delay="0" data-duration="650" d="M42 104 V137"/>
+        <text x="30" y="165" class="heading">Revise the Playbook</text>
+        <text x="30" y="189" class="example">Favor ads that leave the first move</text>
+        <text x="30" y="210" class="example">to the player.</text>
+        <path class="route" d="M42 224 V262" marker-end="url(#narrow-ink)"/>
+        <path class="pulse" aria-hidden="true" pathLength="1" data-delay="750" data-duration="700" d="M42 224 V262"/>
+        <text x="57" y="247" class="route-label">Revised rules</text>
+        <text x="30" y="287" class="step">Independent evaluator</text>
+        <text x="30" y="315" class="heading">Score every pair</text>
+        <text x="30" y="340" class="detail">Same frames at 2 FPS. v08 picked the saw.</text>
+        <path class="route feedback" d="M24 308 H16 Q6 308 6 298 V52 Q6 42 16 42 H23" marker-end="url(#narrow-dev)"/>
+        <path class="pulse feedback" aria-hidden="true" pathLength="1" data-delay="1500" data-duration="1900" d="M24 308 H16 Q6 308 6 298 V52 Q6 42 16 42 H23"/>
+        <text x="30" y="377" class="route-label feedback-label">Dev feedback</text>
+        <text x="30" y="399" class="detail">Predictions and actual winners guide</text>
+        <text x="30" y="419" class="detail">the next revision.</text>
+        <path class="route" d="M308 349 V453 Q308 463 298 463 H274" marker-end="url(#narrow-ink)"/>
+        <path class="pulse" aria-hidden="true" pathLength="1" data-delay="1500" data-duration="1050" d="M308 349 V453 Q308 463 298 463 H274"/>
+        <text x="30" y="455" class="route-label">Hidden Test</text>
+        <text x="30" y="477" class="detail">Only the team sees the scores.</text>
+      </svg>
     </button>
     <figcaption><b>Figure 2</b> One agent writes, another grades. The research agent edits the Playbook from Dev feedback alone, while an independent evaluator scores both sets on identical 2 FPS frames and keeps hidden test results sealed.</figcaption>
   </figure>
@@ -441,7 +501,7 @@
         { opacity: 1, offset: 0.1 },
         { opacity: 1, offset: 0.9 },
         { strokeDashoffset: '-1', opacity: 0 }
-      ], { duration: path.classList.contains('feedback') ? 2000 : 1150,
+      ], { duration: Number(path.dataset.duration),
            delay: Number(path.dataset.delay), easing: 'ease-in-out' });
     }
   }
@@ -530,18 +590,14 @@
     selected=k;
     for(const p of plots){
       const value=p.values[k], decimals=Number(p.cell.dataset.decimals);
-      const best=Math.max(...p.values.slice(0,k+1));
       const v='v'+String(k).padStart(2,'0');
       const label=value.toFixed(decimals)+'%';
       p.cell.querySelector('.viz-readout').textContent=label;
-      p.cell.querySelector('.best-readout').textContent='best '+best.toFixed(decimals)+'%';
       p.svg.setAttribute('aria-label',p.baseLabel+'. '+v+', '+label);
       const x=36+32.2*k, y=122-(value-40)*2.6;
       p.guide.setAttribute('x1',x); p.guide.setAttribute('x2',x);
       p.point.setAttribute('cx',x);p.point.setAttribute('cy',y);
       p.guide.style.display=p.point.style.display=show?'':'none';
-      const bestLine=p.cell.querySelector('.viz-best');
-      bestLine.setAttribute('y1',122-(best-40)*2.6);bestLine.setAttribute('y2',bestLine.getAttribute('y1'));
       if(p===origin && show){
         tip.textContent=v+' · '+label;
         tip.hidden=false;
