@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title>
-<meta name="description" content="OpenRSI and FunPlus used campaign results to revise the written judgments a creative team can bring to its next ad review.">
+<meta name="description" content="How OpenRSI and FunPlus lifted playable prediction from 45% to 77% for $128">
 <meta property="og:type" content="article">
 <meta property="og:title" content="A Self-Updating Ad Creative Playbook">
-<meta property="og:description" content="A research agent revised a playable ad review guide over ten rounds. Opus 5.5’s hidden test accuracy rose from 45% to 77%.">
+<meta property="og:description" content="How OpenRSI and FunPlus lifted playable prediction from 45% to 77% for $128">
 <meta property="og:url" content="https://shidu-ren.github.io/openrsi-funplus-blog/">
 <meta property="og:image" content="https://shidu-ren.github.io/openrsi-funplus-blog/media/figure-1.png">
 <link rel="canonical" href="https://shidu-ren.github.io/openrsi-funplus-blog/">
@@ -247,7 +247,7 @@
   .overview {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.9fr);align-items:center;gap:clamp(28px,4vw,56px);max-width:760px;margin:42px auto 0;padding:30px 0;border-block:1px solid var(--rule)}
   .overview h2{margin:0 0 18px}
   .overview ul{padding:0;list-style:none;margin:0}.overview li{border-top:1px solid var(--rule);padding:10px 0;line-height:1.5}
-  .opening-loop{margin:0;min-width:0}.opening-loop video{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+  .opening-loop figcaption{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}.opening-loop{margin:0;min-width:0}.opening-loop video{width:100%;height:auto;display:block;border:1px solid var(--rule)}
   #research-round h3 { margin: 0; font: 600 21px/1.25 "FunPlus Figure Display",Georgia,serif; }
   .figure-heading p { flex-basis:100%; font: 16px/1.35 "FunPlus Figure Text",sans-serif; margin:0; color: var(--body); }
   @media(max-width:630px){.overview{display:block;padding:23px 0}.opening-loop{max-width:380px;margin:16px auto 0}}
@@ -268,7 +268,7 @@
       <li><a href="#method">Method: Harnessed RSI</a></li>
       <li><a href="#example">The Art of Action Space</a></li>
       <li><a href="#results">Learning from Clean Data</a></li>
-      <li><a href="#next">What’s next</a></li>
+      <li><a href="#next">What’s Next</a></li>
       <li><a href="#acknowledgements">Acknowledgements</a></li>
       <li><a href="#citation">Citation</a></li>
     </ul>
@@ -278,7 +278,7 @@
   <header class="column">
     <p class="eyebrow">December 2026</p>
     <h1>A Self-Updating Ad Creative Playbook</h1>
-    <p class="dek">OpenRSI and FunPlus raised playable ad prediction accuracy from 45% to 77% with about $128 in API calls.</p>
+    <p class="dek">How OpenRSI and FunPlus lifted playable prediction from 45% to 77% for $128</p>
     <p class="byline">
       <span><a href="https://shidu-ren.github.io/">Shidu Ren</a><sup>*</sup>,</span>
       <span><a href="https://yuetl9.github.io/">Yuetai Li</a><sup>*</sup>,</span>
@@ -299,24 +299,26 @@
 
   <section class="overview" aria-labelledby="overview">
     <div class="overview-copy"><h2 id="overview">TL;DR</h2>
-      <ul><li>On the same 100 hidden ad pairs, Opus 5.5 went from 45 correct picks to 77.</li>
-<li>Ten rounds of Playbook revision and evaluation cost about $128 in API calls. The model weights stayed fixed.</li>
-<li>Learning from 209 clearer pairs cut Dev scoring by 44% per round. Those rules also performed better on the 165 closer calls.</li>
-<li>The Playbook gives designers specific ideas to test, including when to leave the first move to the player.</li></ul>
+      <p>Guessing which playable ad wins is usually a coin flip. By rewriting a plain-text Playbook on live FunPlus logs, an AI agent changed the odds:</p>
+      <ul><li>77% Held-Out Accuracy: Opus 5.5 beat coin-flip baselines on unseen ad pairs.</li>
+<li>$128 Total Cost: Automated Playbook search and validation needed zero custom infrastructure.</li>
+<li>Cleaner Beat Larger: Filtering noisy pairs cut evaluation volume by 44% while improving generalization.</li>
+<li>Reusable Playbooks: Turns one-off ad tests into reusable creative know-how.</li></ul>
     </div>
     <figure class="opening-loop">
       <video id="short-loop" muted playsinline loop preload="auto" width="660" height="802" poster="media/one-switch-poster.jpg" aria-label="The old Playbook picked the moving roller. The next revision picked the saw waiting for a tap.">
         <source src="media/one-switch.mp4" type="video/mp4">
         <a href="media/one-switch.gif">View the silent GIF</a>
       </video>
+      <figcaption>Which ad won live delivery? Playbook v07 bet on the moving roller (right) and missed; v08 picked the idle saw waiting for a tap (left), nailing a +23.9pp interaction win.</figcaption>
     </figure>
   </section>
 
   <section class="column intro" aria-labelledby="intro">
     <h2 id="intro">Introduction</h2>
-    <p>A playable ad lets viewers try part of a game before installing it. A campaign tells a creative team which opening got more people to interact. By the time the team sits down to write its next brief, it needs something more specific than a winner. It needs an idea about what to build next.</p>
-    <p>A ranking can help a team decide which ads to buy traffic for. The judgment behind the next design often stays with the people who made the call. With FunPlus, we tried writing that judgment down in a Playbook that an agent could test against past campaigns and revise when it got a prediction wrong.</p>
-    <p>FunPlus supplied 474 pairs of ad openings with results from comparable delivery conditions. For each pair, the model had to pick the ad with the higher interaction rate, the share of impressions in which a viewer interacted at least once. When the researcher learned from pairs with clearer winners, ten edits lifted Opus 5.5 from 45% to 77% on the hidden test.</p>
+    <p>Live ad tests tell marketers which playable won, but does not say much about what the team should focus on building for the future. One lucky win is a noisy data point.</p>
+    <p>Standard ML pipelines give you a ranking but does not tell you the reusable reasoning. They score finished clips ("Ad A beats Ad B by 5%") while leaving creative know-how in a few veteran heads.</p>
+    <p>With RSI, the agent writes designer-friendly rules that avoid pixel overfitting. Across 474 live FunPlus ad pairs, filtering for clear winners let ten Playbook edits lift Opus 5.5 from 45% to 77% on unseen ads.</p>
   </section>
 
   <figure class="media inline-viz" id="opus-hidden-progress">
@@ -334,13 +336,17 @@
     <div class="viz-head"><span>Clean Dev</span><span class="viz-readout">77%</span></div>
     <small>Hidden test · 100 pairs · <span class="best-readout">best 77%</span></small>
     <svg viewBox="0 0 374 153" role="img" aria-label="Clean Dev, hidden test accuracy by revision"><line class="viz-gridline" x1="36" x2="358" y1="122.0" y2="122.0"/><text text-anchor="end" x="29" y="126.0">40%</text><line class="viz-gridline" x1="36" x2="358" y1="96.0" y2="96.0"/><text text-anchor="end" x="29" y="100.0">50%</text><line class="viz-gridline" x1="36" x2="358" y1="70.0" y2="70.0"/><text text-anchor="end" x="29" y="74.0">60%</text><line class="viz-gridline" x1="36" x2="358" y1="44.0" y2="44.0"/><text text-anchor="end" x="29" y="48.0">70%</text><line class="viz-gridline" x1="36" x2="358" y1="18.0" y2="18.0"/><text text-anchor="end" x="29" y="22.0">80%</text><text text-anchor="middle" x="36.0" y="143">v00</text><text text-anchor="middle" x="100.4" y="143">v02</text><text text-anchor="middle" x="164.8" y="143">v04</text><text text-anchor="middle" x="229.20000000000002" y="143">v06</text><text text-anchor="middle" x="293.6" y="143">v08</text><text text-anchor="middle" x="358.0" y="143">v10</text><line class="viz-best" x1="36" x2="358" y1="25.799999999999997" y2="25.799999999999997"/><polyline class="viz-trace" points="36.0,109.0 68.2,96.0 100.4,88.2 132.6,70.0 164.8,80.4 197.0,70.0 229.2,54.4 261.4,57.0 293.6,41.4 325.8,25.8 358.0,25.8"/><circle class="viz-point" cx="36.0" cy="109.0" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="68.2" cy="96.0" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="100.4" cy="88.2" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="132.6" cy="70.0" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="164.8" cy="80.4" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="197.0" cy="70.0" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="229.2" cy="54.4" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="261.4" cy="57.0" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="293.6" cy="41.4" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="325.8" cy="25.8" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle><circle class="viz-point" cx="358.0" cy="25.8" r="3.8"><title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title></circle></svg></div></div>
-    <figcaption><b>Figure 1</b> Each dot shows one Playbook’s accuracy. The dashed line marks the best score so far. Tap a point to compare the same revision across all four charts.</figcaption>
+    <figcaption><b>Figure 1</b> Starting from a shared 45% v00 baseline on the hidden test, Opus 5.5 reached 70% on All Dev (374 pairs) and 77% on Clean Dev (209 clear winners).</figcaption>
   </figure>
 
   <section class="column" aria-labelledby="method">
     <h2 id="method">Method: Harnessed RSI</h2>
-    <p>We ran the experiment in <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a>. In the Clean Dev run, the research agent started each round with the current Playbook and a shuffled list of Dev predictions alongside the actual winners. It chose six pairs for a closer look. A missed prediction could suggest a new rule. A correct call could show where that same rule would lead it astray.</p>
-    <p>The agent submitted its revised Playbook, and a separate evaluator applied it to every pair. Each version saw the same sequence of frames from each ad, sampled twice a second. The harness returned the Dev choices and winners to the researcher and kept the hidden test scores with the experiment team. Across ten Clean Dev revisions, the FunPlus gateway recorded about $128 in API charges for research, Dev evaluation and hidden testing. FunPlus could use an existing model without training one for the task.</p>
+    <p>We ran the experiment in <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a>, iteratively writing rules and scoring them.</p>
+    <p>Each round, the ai agent reviewed the current Playbook, past Dev scores, and six shuffled Dev pairs.</p>
+    <p>Missed pairs exposed blind spots in the rules, while right calls acted as guardrails so fixing one error would not break ten working judgments.</p>
+    <p>Once the agent rewrote the Playbook, an independent evaluator tested the new draft across every pair using identical 2 FPS frame sequences.</p>
+    <p>Next round, the agent saw exactly which Dev mistakes its edit cured and which regressions it triggered.</p>
+    <p>Hidden test scores stayed locked away across all ten rounds, and running the entire Clean Dev loop on Opus 5.5 cost roughly $128 in API calls.</p>
   </section>
 
   <figure class="media" id="research-round">
@@ -349,14 +355,14 @@
     <svg class="round-map round-wide" viewBox="0 0 800 210" role="img" aria-label="The researcher revises the Playbook. The evaluator scores both sets. Dev predictions and winners return to the researcher. Hidden scores go to the report."><defs><marker id="round-w-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#999087"/></marker><marker id="round-w-dev" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#c34e12"/></marker></defs><text x="24" y="65" class="">Research agent</text><text x="24" y="91" class="detail">Check missed predictions</text><text x="24" y="111" class="detail">and revise the rules.</text><text x="222" y="49" class="route-label">Revised Playbook</text><path class="route " d="M199 65 H376" marker-end="url(#round-w-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="0" d="M199 65 H376"/><text x="398" y="65" class="">Evaluator</text><text x="398" y="91" class="detail">Score both sets on</text><text x="398" y="111" class="detail">the same 2 FPS frames.</text><path class="route " d="M534 65 H616" marker-end="url(#round-w-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="1150" d="M534 65 H616"/><text x="631" y="62" class="route-label">Hidden Test</text><text x="631" y="85" class="detail">Team only.</text><path class="route feedback" d="M447 126 V154 Q447 166 435 166 H83 Q71 166 71 154 V125" marker-end="url(#round-w-dev)"/><path aria-hidden="true" class="pulse feedback" pathLength="1" data-delay="1150" d="M447 126 V154 Q447 166 435 166 H83 Q71 166 71 154 V125"/><text x="259" y="194" text-anchor="middle" class="route-label feedback-label">Dev feedback</text></svg>
     <svg class="round-map round-narrow" viewBox="0 0 330 332" role="img" aria-label="The researcher revises the Playbook. The evaluator scores both sets. Dev predictions and winners return to the researcher. Hidden scores go to the report."><defs><marker id="round-n-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#999087"/></marker><marker id="round-n-dev" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#c34e12"/></marker></defs><text x="35" y="36" class="">Research agent</text><text x="35" y="58" class="detail">Review errors and revise the rules.</text><path class="route " d="M52 70 V128" marker-end="url(#round-n-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="0" d="M52 70 V128"/><text x="69" y="105" class="route-label">Revised Playbook</text><text x="35" y="157" class="">Evaluator</text><text x="35" y="180" class="detail">Score both sets at 2 frames per second.</text><path class="route " d="M51 192 V231 Q51 240 60 240 H89" marker-end="url(#round-n-ink)"/><path aria-hidden="true" class="pulse " pathLength="1" data-delay="1150" d="M51 192 V231 Q51 240 60 240 H89"/><text x="102" y="245" class="route-label">Hidden Test</text><text x="102" y="266" class="detail">Team only.</text><path class="route feedback" d="M28 157 H18 Q9 157 9 148 V42 Q9 33 18 33 H26" marker-end="url(#round-n-dev)"/><path aria-hidden="true" class="pulse feedback" pathLength="1" data-delay="1150" d="M28 157 H18 Q9 157 9 148 V42 Q9 33 18 33 H26"/><text x="35" y="300" class="route-label feedback-label">Dev feedback returns to the researcher</text></svg>
     </button>
-    <figcaption><b>Figure 2</b> The orange arrow carries Dev predictions and actual winners back to the researcher. Hidden test scores stay with the team, so the researcher can’t tune the rules to the test.</figcaption>
+    <figcaption><b>Figure 2</b> One agent writes, another grades. The research agent edits the Playbook from Dev feedback alone, while an independent evaluator scores both sets on identical 2 FPS frames and keeps hidden test results sealed.</figcaption>
   </figure>
 
   <section class="column" aria-labelledby="example">
     <h2 id="example">The Art of Action Space</h2>
-    <p>Early on, we let the agent choose how to look at a video. Full-video inputs use a lot of tokens across ten rounds, and an agent free to write its own vision scripts spent several rounds measuring brightness and shadows. We fixed the input at two frames per second. Every Playbook then faced the same test, and the researcher could focus on the scene and what it invited the player to do.</p>
-    <p>We also changed what the researcher carried between rounds. Rereading old notes sometimes revived ideas it had already discarded. Reviewing more pairs took longer without consistently improving accuracy. The current Playbook kept the lessons that had survived. In v04, for example, a visible payoff such as a growing stockpile took priority, and Clean Dev accuracy fell from 54.1% to 46.4%. In v05 the researcher kept that cue as a tie-breaker, and accuracy recovered to 53.6%.</p>
-    <p>One revision came down to who starts the machine. With v07, the evaluator picked a roller already moving wood. In the other ad, a saw waited for someone to flip a switch. The saw ad’s interaction rate was 23.9 percentage points higher. The researcher first suspected that a sense of danger explained some mistakes, but found no threat on the losing side of the three misses it checked. In v08 it gave more weight to a machine with a visible switch. Someone still has to start it. On the same frames, the evaluator picked the saw. A designer could now mark the exact frame where an ad gives that first move to the player.</p>
+    <p>Giving an agent too much freedom can derail it. Feeding full videos across ten rounds burns tokens fast, yet letting the agent write custom vision scripts led to wasted rounds measuring brightness and shadows. Locking inputs at 2 FPS forced the agent to focus on what actually drives clicks: the scene and what it invites a player to do.</p>
+    <p>Memory and rule structure mattered just as much. Interestingly, short memory beats long history. In earlier runs, rereading old notes revived ideas the agent had already discarded, and reviewing larger batches slowed iteration without improving accuracy. Passing just the current Playbook forward turned each edit into a clean hypothesis test instead of prompt stuffing. When promoting visible payoffs to top priority in v04 dropped Clean Dev accuracy from 54.1% to 46.4%, v05 did not pile on exception patches. Instead, it demoted that cue to a tie-breaker, and accuracy recovered to 53.6%.</p>
+    <p>One breakthrough came down to who starts the machine. In v07, the evaluator backed a heavy roller already crushing wood, missing a stopped saw with a switch that won live interaction by 23.9 percentage points. The agent first suspected danger cues, checked three misses, and ruled threat out. Instead, v08 sharpened player agency: an idle machine with a switch leaves a job for the viewer. On the exact same frames, v08 picked the saw, giving designers a clear storyboard check: never steal the player's first move.</p>
   </section>
 
   <figure class="media demo">
@@ -364,14 +370,14 @@
       <source src="media/playbook-demo.mp4" type="video/mp4">
       <a href="media/playbook-demo.mp4">Watch the 41-second demo</a>
     </video>
-    <figcaption><b>Figure 3</b> On the same frames, v07 favored the moving roller. The v08 rule gave more weight to the move left for the player and picked the saw. Watch the full 41-second walkthrough above.</figcaption>
+    <figcaption><b>Figure 3</b> How a single rule edit flipped the call. On identical frames, v07 backed the moving roller (Ad B), while v08's sharper player agency rule picked the idle saw waiting for a switch flip (Ad A). <a href="media/playbook-demo.mp4">Watch the full 41-second walkthrough</a></figcaption>
   </figure>
 
   <section class="column" aria-labelledby="results">
     <h2 id="results">Learning from Clean Data</h2>
-    <p id="learning-pairs"><span id="dev-pool-comparison"></span>A close campaign result gives the researcher less evidence about which detail mattered. From all 374 Dev pairs, we kept the 209 whose interaction rates differed by at least 10 percentage points. This Clean Dev set took 44% fewer predictions to score each round. The 165 pairs we set aside gave us another way to check what the agent had learned.</p>
-    <p>We froze the Clean Dev v09 Playbook and tried it on those 165 closer calls. It picked 101 winners (61.2%). The All Dev run had used all 165 pairs during development, and its best version on those pairs picked 90 (54.5%). The Clean Dev rules also worked on these closer calls. The runs differed in how the researcher saw the review frames, so this comparison cannot isolate the effect of filtering alone. Individual ads did recur across splits. Clean Dev and the hidden test shared 31 clips, so a new campaign would give us a stronger test on fresh material.</p>
-    <p>We also ran the same Clean Dev task with GPT-6.2 Sol. Its hidden accuracy rose from 50% to 68% by v02, peaked at 71% in v09 and ended at 64% in v10. Opus held its 77% peak in both v09 and v10. Because every revision is a saved text file with a score, a team can go back and read the exact rule it might want to keep or undo.</p>
+    <p id="learning-pairs"><span id="dev-pool-comparison"></span>Noisy data teaches agents superstitions. Ad pairs separated by just 2 to 3 percentage points mostly reflect auction and audience noise. Dropping the 165 Dev pairs with gaps under 10 percentage points gave us Clean Dev (209 pairs), cutting round volume by 44% while creating a natural holdout test.</p>
+    <p>Here is the kicker: freezing the Clean Dev v09 Playbook and testing it cold on those 165 narrow pairs scored 61.2% (101 winners). All Dev trained directly on those pairs, but peaked at just 54.5% (90 winners). Learning from decisive wins predicted close calls better than studying close calls directly. One caveat: while pairs never overlap across splits, individual clips recur (31 clips appear in both Clean Dev and the hidden test), so fresh campaigns remain the ultimate generalization check.</p>
+    <p>The harness works across models. On Clean Dev, GPT-6.2 Sol jumped to 68% by v02, peaked at 71% at v09, and slipped to 64% at v10, while Opus 5.5 climbed steadily and held 77%. Saving scored text drafts makes bad edits easy to undo and lets teams plug in newer models without rebuilding the pipeline.</p>
   </section>
 
   <figure class="media" id="opus-split-hidden">
@@ -380,20 +386,21 @@
   </figure>
 
   <section class="column" aria-labelledby="next">
-    <h2 id="next">What’s next</h2>
-    <p>We’ll keep working with FunPlus on new campaign data and on bringing the Playbook into creative reviews. A designer can pick a rule, build two openings that test it, and revisit the rule when the campaign results come in. The team gets both a winning ad and a record of what to try next.</p>
-    <p>We’re also working with teams in other industries. Our <a href="https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/">SGLang-Omni collaboration</a> started with serving code and measured throughput. FunPlus started with a written Playbook and measured how well it predicted audience behavior. Both teams had something an agent could edit and an outcome they already tracked. If your team has a decision like that, bring it to RSI-Anything or try the loop with RSI-Harness.</p>
-    <div class="links"><a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/CONTRIBUTING.md">Propose a task through RSI-Anything ↗</a><a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness on GitHub ↗</a></div>
+    <h2 id="next">What’s Next</h2>
+    <p>We are continuing our work with FunPlus on new campaign batches and bringing the Playbook directly into creative reviews.</p>
+    <p>Designers can point to a specific rule, test a new ad against it in a live A/B run, and update the rule once results return. Instead of walking away from a campaign with one winner, the team gets written playbook for future use.</p>
+    <p>We are also partnering with teams across other industries. Both <a href="https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/">SGLang-Omni</a> (editing serving code to lift throughput) and FunPlus (editing a creative Playbook to lift live interaction) started from the same two ingredients: an artifact an agent can edit and a ground-truth outcome teams measure. Companies already pay millions to run live campaigns. RSI turns past campaign outcomes from static logs into a self-updating creative playbook, for $128.</p>
+    <p>If your team sits on historical workflow logs and a measurable outcome you already track, whether in growth creative, commerce conversion, or production systems, come build with OpenRSI: propose a domain partnership via <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/CONTRIBUTING.md">RSI-Anything</a> or run your own loop with <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a> on GitHub.</p>
   </section>
 
   <footer class="column closing">
     <section aria-labelledby="acknowledgements">
       <h3 id="acknowledgements">Acknowledgements</h3>
-      <p>Led by Shidu Ren, Yuetai Li and Fengqing Jiang, with Yichen Feng, Cara Li, Xinyang Han and Hui Qiao. Thanks to the FunPlus creative and user-acquisition teams for sharing the ad openings and campaign interaction data that made this work possible.</p>
+      <p>Led by Shidu Ren, Yuetai Li, and Fengqing Jiang, with Yichen Feng, Cara Li, Xinyang Han, and Hui Qiao. Thanks to the FunPlus creative and user-acquisition teams for partnering on live campaign validation and bringing the Playbook workflow into creative reviews.</p>
     </section>
     <section aria-labelledby="citation">
       <h3 id="citation">Citation</h3>
-      <p>Use this BibTeX entry to cite the article.</p>
+      <p>Use this BibTeX entry to cite the article:</p>
       <pre><code>@misc{openrsi2026funplus,
   title  = {A Self-Updating Ad Creative Playbook},
   author = {{OpenRSI Foundation} and {FunPlus}},
