@@ -248,8 +248,6 @@
   .overview h2{margin:0 0 18px}
   .overview ul{padding:0;list-style:none;margin:0}.overview li{border-top:1px solid var(--rule);padding:10px 0;line-height:1.5}
   .opening-loop{margin:0;min-width:0}.opening-loop video{width:100%;height:auto;display:block;border:1px solid var(--rule)}
-  .loop-tools{margin-top:6px;display:flex;gap:16px;align-items:center;font:13px var(--sans)}
-  .loop-tools button{font:inherit;background:transparent;border:0;padding:7px 0;cursor:pointer;color:var(--accent);text-decoration:underline}
   .social-plate{display:block;max-width:490px;margin:auto}
   #opus-hidden-progress,#research-round{border:0;padding:0}
   .original-figure{margin:16px auto 0;max-width:680px}.original-figure summary{cursor:pointer;padding:8px 0;font-size:14px;color:var(--accent)}
@@ -313,7 +311,6 @@
         <source src="media/one-switch.mp4" type="video/mp4">
         <a href="media/one-switch.gif">View the silent GIF</a>
       </video>
-      <div class="loop-tools"><button type="button" id="toggle-loop" hidden>Play loop</button><a href="media/one-switch.gif">Open GIF ↗</a></div>
     </figure>
   </section>
 
@@ -446,19 +443,12 @@
 
 
   const loop = document.getElementById('short-loop');
-  const toggle = document.getElementById('toggle-loop');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let userPaused = motion.matches;
   function syncLoop(){
-    if(userPaused || document.hidden)loop.pause();
+    if(motion.matches || document.hidden)loop.pause();
     else loop.play().catch(()=>{});
   }
-  function labelLoop(){toggle.textContent=loop.paused?'Play loop':'Pause loop';}
-  toggle.hidden=false;
-  loop.addEventListener('play',labelLoop);
-  loop.addEventListener('pause',labelLoop);
-  toggle.addEventListener('click',()=>{userPaused=!loop.paused;syncLoop()});
-  motion.addEventListener('change',()=>{userPaused=motion.matches;syncLoop()});
+  motion.addEventListener('change',syncLoop);
   document.addEventListener('visibilitychange',syncLoop);
   syncLoop();
 
