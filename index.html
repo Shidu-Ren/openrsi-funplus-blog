@@ -307,11 +307,11 @@
 
   <section class="overview" aria-labelledby="overview">
     <div class="overview-copy"><h2 id="overview">TL;DR</h2>
-      <p>Guessing which playable ad wins is usually a coin flip. By rewriting a plain-text Playbook on live FunPlus logs, an AI agent changed the odds:</p>
-      <ul><li><strong>77% Held-Out Accuracy:</strong> Opus 5.5 beat coin-flip baselines on unseen ad pairs.</li>
-<li><strong>$128 Total Cost:</strong> Automated Playbook search and validation needed zero custom infrastructure.</li>
-<li><strong>Cleaner Beat Larger:</strong> Filtering noisy pairs cut evaluation volume by 44% while improving generalization.</li>
-<li><strong>Reusable Playbooks:</strong> Turns one-off ad tests into reusable creative know-how.</li></ul>
+      <p>Guessing which playable ad will win is usually a coin flip. We had an AI agent rewrite a plain-text Playbook against live FunPlus campaign logs until the Playbook could call the winner:</p>
+      <ul><li><strong>45% → 77% held-out accuracy.</strong> Ten Playbook edits took Opus 5.5 from below a coin flip to 77% on unseen ad pairs.</li>
+<li><strong>$128 total cost.</strong> The full Playbook search and validation ran with zero custom infrastructure.</li>
+<li><strong>Cleaner beat larger.</strong> Filtering out noisy pairs cut evaluation volume by 44% and improved generalization.</li>
+<li><strong>A Playbook the team keeps.</strong> Each one-off ad test becomes a written rule designers can reuse.</li></ul>
     </div>
     <figure class="opening-loop">
       <video id="short-loop" muted playsinline loop preload="auto" width="840" height="632" poster="media/one-switch-poster.jpg?v=2" aria-label="The old Playbook picked the moving roller. The next revision picked the saw waiting for a tap.">
@@ -350,7 +350,7 @@
   <section class="column" aria-labelledby="method">
     <h2 id="method">Method: Harnessed RSI</h2>
     <p>We ran the experiment in <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a>, iteratively writing rules and scoring them.</p>
-    <p>Each round, the ai agent reviewed the current Playbook, past Dev scores, and six shuffled Dev pairs.</p>
+    <p>Each round, the AI agent reviewed the current Playbook, past Dev scores, and six shuffled Dev pairs.</p>
     <p>Missed pairs exposed blind spots in the rules, while right calls acted as guardrails so fixing one error would not break ten working judgments.</p>
     <p>Once the agent rewrote the Playbook, an independent evaluator tested the new draft across every pair using identical 2 FPS frame sequences.</p>
     <p>Next round, the agent saw exactly which Dev mistakes its edit cured and which regressions it triggered.</p>
