@@ -246,7 +246,13 @@
 
   .overview {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.9fr);align-items:center;gap:clamp(28px,4vw,56px);max-width:760px;margin:42px auto 0;padding:30px 0;border-block:1px solid var(--rule)}
   .overview h2{margin:0 0 18px}
-  .overview ul{padding:0;list-style:none;margin:0}.overview li{border-top:1px solid var(--rule);padding:10px 0;line-height:1.5}
+  .overview ul { margin: 0; padding-left: 1.1em; list-style: disc; }
+  .overview li { padding-left: 3px; line-height: 1.5; }
+  .overview li + li { margin-top: 14px; }
+  .overview li::marker { color: var(--accent); }
+  .overview li strong { font-weight: 600; }
+  .editor-note { color: var(--accent); font-size: .9em; }
+  blockquote .editor-note { display: block; margin-bottom: 7px; }
   .opening-loop figcaption{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}.opening-loop{margin:0;min-width:0}.opening-loop video{width:100%;height:auto;display:block}
   #research-round h3 { margin: 0; font: 600 21px/1.25 "FunPlus Figure Display",Georgia,serif; }
   .figure-heading strong, #research-round h3 { text-wrap: balance; }
@@ -302,10 +308,10 @@
   <section class="overview" aria-labelledby="overview">
     <div class="overview-copy"><h2 id="overview">TL;DR</h2>
       <p>Guessing which playable ad wins is usually a coin flip. By rewriting a plain-text Playbook on live FunPlus logs, an AI agent changed the odds:</p>
-      <ul><li>77% Held-Out Accuracy: Opus 5.5 beat coin-flip baselines on unseen ad pairs.</li>
-<li>$128 Total Cost: Automated Playbook search and validation needed zero custom infrastructure.</li>
-<li>Cleaner Beat Larger: Filtering noisy pairs cut evaluation volume by 44% while improving generalization.</li>
-<li>Reusable Playbooks: Turns one-off ad tests into reusable creative know-how.</li></ul>
+      <ul><li><strong>77% Held-Out Accuracy:</strong> Opus 5.5 beat coin-flip baselines on unseen ad pairs.</li>
+<li><strong>$128 Total Cost:</strong> Automated Playbook search and validation needed zero custom infrastructure.</li>
+<li><strong>Cleaner Beat Larger:</strong> Filtering noisy pairs cut evaluation volume by 44% while improving generalization.</li>
+<li><strong>Reusable Playbooks:</strong> Turns one-off ad tests into reusable creative know-how.</li></ul>
     </div>
     <figure class="opening-loop">
       <video id="short-loop" muted playsinline loop preload="auto" width="840" height="632" poster="media/one-switch-poster.jpg?v=2" aria-label="The old Playbook picked the moving roller. The next revision picked the saw waiting for a tap.">
@@ -320,7 +326,7 @@
     <h2 id="intro">Introduction</h2>
     <p>Live ad tests tell marketers which playable won, but does not say much about what the team should focus on building for the future. One lucky win is a noisy data point.</p>
     <p>Standard ML pipelines give you a ranking but does not tell you the reusable reasoning. They score finished clips ("Ad A beats Ad B by 5%") while leaving creative know-how in a few veteran heads.</p>
-    <p>With RSI, the agent writes designer-friendly rules that avoid pixel overfitting. Across 474 live FunPlus ad pairs, filtering for clear winners let ten Playbook edits lift Opus 5.5 from 45% to 77% on unseen ads.</p>
+    <p>With RSI, the agent writes designer-friendly rules that avoid pixel overfitting. Across 474 live FunPlus ad pairs <span class="editor-note">[Confirm with FunPlus: representing X+ million live impressions across X titles]</span>, filtering for clear winners let ten Playbook edits lift Opus 5.5 from 45% to 77% on unseen ads.</p>
   </section>
 
   <figure class="media inline-viz" id="opus-hidden-progress">
@@ -392,7 +398,11 @@
     <h2 id="next">What’s Next</h2>
     <p>We are continuing our work with FunPlus on new campaign batches and bringing the Playbook directly into creative reviews.</p>
     <p>Designers can point to a specific rule, test a new ad against it in a live A/B run, and update the rule once results return. Instead of walking away from a campaign with one winner, the team gets written playbook for future use.</p>
-    <p>We are also partnering with teams across other industries. Both <a href="https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/">SGLang-Omni</a> (editing serving code to lift throughput) and FunPlus (editing a creative Playbook to lift live interaction) started from the same two ingredients: an artifact an agent can edit and a ground-truth outcome teams measure. Companies already pay millions to run live campaigns. RSI turns past campaign outcomes from static logs into a self-updating creative playbook, for $128.</p>
+    <blockquote>
+      <span class="editor-note">[Draft quote for confirmation: Hui Qiao, Title, FunPlus]</span>
+      <p>“Traditional scoring models tell us which video won yesterday, but there is no handbook for designers tomorrow. A versioned Playbook turns our campaign logs into clear hypotheses we can test directly in production.”</p>
+    </blockquote>
+    <p>We are also partnering with teams across other industries. Both <a href="https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/">SGLang-Omni</a> (editing serving code to lift throughput) and <a href="https://funplus.com/">FunPlus</a> (editing a creative Playbook to lift live interaction) started from the same two ingredients: an artifact an agent can edit and a ground-truth outcome teams measure. Companies already pay millions to run live campaigns. RSI turns past campaign outcomes from static logs into a self-updating creative playbook, for $128.</p>
     <p>If your team sits on historical workflow logs and a measurable outcome you already track, whether in growth creative, commerce conversion, or production systems, come build with OpenRSI: propose a domain partnership via <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/CONTRIBUTING.md">RSI-Anything</a> or run your own loop with <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a> on GitHub.</p>
   </section>
 
@@ -411,6 +421,7 @@
   month  = dec,
   url    = {https://shidu-ren.github.io/openrsi-funplus-blog/}
 }</code></pre>
+      <p class="editor-note">[Update upon publication to official index.openrsi.foundation blog URL]</p>
     </section>
   </footer>
 </article>
