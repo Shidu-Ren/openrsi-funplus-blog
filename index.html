@@ -320,7 +320,7 @@
         <source src="media/one-switch.mp4?v=2" type="video/mp4">
         <a href="media/one-switch.gif?v=2">View the silent GIF</a>
       </video>
-      <figcaption><strong>Never steal the player’s first move.</strong> Playbook v07 favored a machine already in motion. By v08, the agent had learned to favor one waiting for the player to start it. That ad earned a 23.9 percentage point higher interaction rate.</figcaption>
+      <figcaption><strong>Never steal the player’s first move.</strong> Playbook v07 favored a machine already in motion. By v08, the agent had learned to favor one waiting for the player to start it. That ad’s interaction rate was 23.9 pp higher.</figcaption>
     </figure>
   </section>
 
@@ -431,20 +431,20 @@
     <h2 id="example">The Art of Action Space</h2>
     <p>Giving an agent too much freedom can derail it. Feeding full videos across ten rounds burns tokens fast, yet letting the agent write custom vision scripts led to wasted rounds measuring brightness and shadows. Locking inputs at 2 FPS forced the agent to focus on what actually drives clicks: the scene and what it invites a player to do.</p>
     <p>Memory and rule structure mattered just as much. Interestingly, short memory beats long history. In earlier runs, rereading old notes revived ideas the agent had already discarded, and reviewing larger batches slowed iteration without improving accuracy. Passing just the current Playbook forward turned each edit into a clean hypothesis test instead of prompt stuffing. When promoting visible payoffs to top priority in v04 dropped Clean Dev accuracy from 54.1% to 46.4%, v05 did not pile on exception patches. Instead, it demoted that cue to a tie-breaker, and accuracy recovered to 53.6%.</p>
-    <p>One breakthrough came down to who starts the machine. In v07, the evaluator backed a heavy roller already crushing wood, missing a stopped saw with a switch that won live interaction by 23.9 percentage points. The agent first suspected danger cues, checked three misses, and ruled threat out. Instead, v08 sharpened player agency: an idle machine with a switch leaves a job for the viewer. On the exact same frames, v08 picked the saw, giving designers a clear storyboard check: never steal the player's first move.</p>
+    <p>One breakthrough came down to who starts the machine. In v07, the evaluator backed a heavy roller already crushing wood. The ad with an idle saw and a switch had a 23.9 pp lead in interaction rate. The agent first suspected danger cues, checked three misses, and ruled threat out. Instead, v08 sharpened player agency: an idle machine with a switch leaves a job for the viewer. On the exact same frames, v08 picked the saw, giving designers a clear storyboard check: never steal the player's first move.</p>
   </section>
 
   <figure class="media demo">
     <video controls playsinline preload="metadata" width="720" height="720" poster="media/playbook-demo-poster.jpg?v=dec10" aria-label="Two real ad openings and the v07 to v08 Playbook revision">
-      <source src="media/playbook-demo.mp4?v=dec10" type="video/mp4">
-      <a href="media/playbook-demo.mp4?v=dec10">Watch the 41-second demo</a>
+      <source src="media/playbook-demo.mp4?v=dec10b" type="video/mp4">
+      <a href="media/playbook-demo.mp4?v=dec10b">Watch the 41-second demo</a>
     </video>
-    <figcaption><b>Figure 3</b> How a single rule edit flipped the call. On identical frames, v07 backed the moving roller (Ad B), while v08's sharper player agency rule picked the idle saw waiting for a switch flip (Ad A). <a href="media/playbook-demo.mp4?v=dec10">Watch the full 41-second walkthrough</a></figcaption>
+    <figcaption><b>Figure 3</b> How a single rule edit flipped the call. On identical frames, v07 backed the moving roller (Ad B), while v08's sharper player agency rule picked the idle saw waiting for a switch flip (Ad A). <a href="media/playbook-demo.mp4?v=dec10b">Watch the full 41-second walkthrough</a></figcaption>
   </figure>
 
   <section class="column" aria-labelledby="results">
     <h2 id="results">Learning from Clean Data</h2>
-    <p id="learning-pairs"><span id="dev-pool-comparison"></span>Noisy data teaches agents superstitions. Ad pairs separated by just 2 to 3 percentage points mostly reflect auction and audience noise. Dropping the 165 Dev pairs with gaps under 10 percentage points gave us Clean Dev (209 pairs), cutting round volume by 44% while creating a natural holdout test.</p>
+    <p id="learning-pairs"><span id="dev-pool-comparison"></span>Noisy data teaches agents superstitions. Ad pairs separated by just 2–3 pp mostly reflect auction and audience noise. Dropping the 165 Dev pairs with gaps under 10 pp gave us Clean Dev (209 pairs), cutting round volume by 44% while creating a natural holdout test.</p>
     <p>Here is the kicker: freezing the Clean Dev v09 Playbook and testing it cold on those 165 narrow pairs scored 61.2% (101 winners). All Dev trained directly on those pairs, but peaked at just 54.5% (90 winners). Learning from decisive wins predicted close calls better than studying close calls directly. One caveat: while pairs never overlap across splits, individual clips recur (31 clips appear in both Clean Dev and the hidden test), so fresh campaigns remain the ultimate generalization check.</p>
     <p>The harness works across models. On Clean Dev, GPT-6.2 Sol jumped to 68% by v02, peaked at 71% at v09, and slipped to 64% at v10, while Opus 5.5 climbed steadily and held 77%. Saving scored text drafts makes bad edits easy to undo and lets teams plug in newer models without rebuilding the pipeline.</p>
   </section>
