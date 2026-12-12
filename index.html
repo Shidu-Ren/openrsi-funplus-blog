@@ -312,7 +312,7 @@
     <div class="overview-copy"><h2 id="overview">TL;DR</h2>
       <p>Guessing which playable ad will win is usually a coin flip. We had an AI agent rewrite a plain-text Playbook against live FunPlus campaign logs until the Playbook could call the winner:</p>
       <ul><li><strong>45% → 77% held-out accuracy.</strong> Ten Playbook edits took Opus 5.5 from below a coin flip to 77% on unseen ad pairs.</li>
-<li><strong>No retraining, no custom infrastructure.</strong> The full Playbook search and validation ran on standard API calls to a fixed model.</li>
+<li><strong>About four hours of compute.</strong> The full Playbook search and validation ran on standard API calls, with no retraining and no custom infrastructure.</li>
 <li><strong>Cleaner beat larger.</strong> Filtering out noisy pairs cut evaluation volume by 44% and improved generalization.</li>
 <li><strong>A Playbook the team keeps.</strong> Each one-off ad test becomes a written rule designers can reuse.</li></ul>
     </div>
@@ -357,7 +357,7 @@
     <p>Missed pairs exposed blind spots in the rules, while right calls acted as guardrails so fixing one error would not break ten working judgments.</p>
     <p>Once the agent rewrote the Playbook, an independent evaluator tested the new draft across every pair using identical 2 FPS frame sequences.</p>
     <p>Next round, the agent saw the new Playbook’s Dev accuracy and exactly which pairs it now called right or wrong.</p>
-    <p>Hidden test scores stayed locked away across all ten rounds, and the entire Clean Dev loop ran on standard Opus 5.5 API calls with no model training.</p>
+    <p>Hidden test scores stayed locked away across all ten rounds, and the entire Clean Dev loop ran in about four hours on standard Opus 5.5 API calls, with no model training.</p>
   </section>
 
   <figure class="media" id="research-round">
