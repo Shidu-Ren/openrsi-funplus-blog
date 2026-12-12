@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Self-Updating Ad Creative Playbook | OpenRSI × FunPlus</title>
-<meta name="description" content="How OpenRSI and FunPlus lifted playable prediction from 45% to 77% for $128">
+<meta name="description" content="How OpenRSI and FunPlus lifted playable prediction from 45% to 77% for under $200">
 <meta property="og:type" content="article">
 <meta property="og:title" content="A Self-Updating Ad Creative Playbook">
-<meta property="og:description" content="How OpenRSI and FunPlus lifted playable prediction from 45% to 77% for $128">
+<meta property="og:description" content="How OpenRSI and FunPlus lifted playable prediction from 45% to 77% for under $200">
 <meta property="og:url" content="https://shidu-ren.github.io/openrsi-funplus-blog/">
 <meta property="og:image" content="https://shidu-ren.github.io/openrsi-funplus-blog/media/figure-1.png">
 <link rel="canonical" href="https://shidu-ren.github.io/openrsi-funplus-blog/">
@@ -289,7 +289,7 @@
   <header class="column">
     <p class="eyebrow">December 2026</p>
     <h1>A Self-Updating Ad Creative Playbook</h1>
-    <p class="dek">How OpenRSI and FunPlus lifted playable prediction from 45% to 77% for $128</p>
+    <p class="dek">How OpenRSI and FunPlus lifted playable prediction from 45% to 77% for under $200</p>
     <p class="byline">
       <span><a href="https://shidu-ren.github.io/">Shidu Ren</a><sup>*</sup>,</span>
       <span><a href="https://yuetl9.github.io/">Yuetai Li</a><sup>*</sup>,</span>
@@ -312,7 +312,7 @@
     <div class="overview-copy"><h2 id="overview">TL;DR</h2>
       <p>Guessing which playable ad will win is usually a coin flip. We had an AI agent rewrite a plain-text Playbook against live FunPlus campaign logs until the Playbook could call the winner:</p>
       <ul><li><strong>45% → 77% held-out accuracy.</strong> Ten Playbook edits took Opus 5.5 from below a coin flip to 77% on unseen ad pairs.</li>
-<li><strong>$128 total cost.</strong> The full Playbook search and validation ran with zero custom infrastructure.</li>
+<li><strong>Under $200 total.</strong> The full Playbook search and validation ran with zero custom infrastructure.</li>
 <li><strong>Cleaner beat larger.</strong> Filtering out noisy pairs cut evaluation volume by 44% and improved generalization.</li>
 <li><strong>A Playbook the team keeps.</strong> Each one-off ad test becomes a written rule designers can reuse.</li></ul>
     </div>
@@ -357,7 +357,7 @@
     <p>Missed pairs exposed blind spots in the rules, while right calls acted as guardrails so fixing one error would not break ten working judgments.</p>
     <p>Once the agent rewrote the Playbook, an independent evaluator tested the new draft across every pair using identical 2 FPS frame sequences.</p>
     <p>Next round, the agent saw the new Playbook’s Dev accuracy and exactly which pairs it now called right or wrong.</p>
-    <p>Hidden test scores stayed locked away across all ten rounds, and running the entire Clean Dev loop on Opus 5.5 cost roughly $128 in API calls.</p>
+    <p>Hidden test scores stayed locked away across all ten rounds, and running the entire Clean Dev loop on Opus 5.5 cost under $200 in API calls.</p>
   </section>
 
   <figure class="media" id="research-round">
@@ -463,7 +463,7 @@
       <p>“Traditional scoring models tell us which creative won yesterday, but they don’t leave designers with a handbook for tomorrow. A versioned Playbook turns our campaign logs into clear hypotheses we can test directly in production, creating a mechanism that continuously evolves with every new campaign.”</p>
       <p class="quote-source">— Hui Qiao, Head of AI Innovation &amp; Incubation, FunPlus</p>
     </blockquote>
-    <p>We are also partnering with teams across other industries. Both <a href="https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/">SGLang-Omni</a> (editing serving code to lift throughput) and <a href="https://funplus.com/">FunPlus</a> (editing a creative Playbook to lift live interaction) started from the same two ingredients: an artifact an agent can edit and a ground-truth outcome teams measure. Companies already pay millions to run live campaigns. RSI turns past campaign outcomes from static logs into a self-updating creative playbook, for $128.</p>
+    <p>We are also partnering with teams across other industries. Both <a href="https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/">SGLang-Omni</a> (editing serving code to lift throughput) and <a href="https://funplus.com/">FunPlus</a> (editing a creative Playbook to lift live interaction) started from the same two ingredients: an artifact an agent can edit and a ground-truth outcome teams measure. RSI turns past campaign outcomes from static logs into a self-updating creative Playbook that teams can review and test before the next campaign.</p>
     <p>If your team sits on historical workflow logs and a measurable outcome you already track, whether in growth creative, commerce conversion, or production systems, come build with OpenRSI: propose a domain partnership via <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/CONTRIBUTING.md">RSI-Anything</a> or run your own loop with <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a> on GitHub.</p>
   </section>
 
