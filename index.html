@@ -353,10 +353,10 @@
   <section class="column" aria-labelledby="method">
     <h2 id="method">Method: Harnessed RSI</h2>
     <p>We ran the experiment in <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a>, iteratively writing rules and scoring them.</p>
-    <p>Each round, the AI agent reviewed the current Playbook, past Dev scores, and six shuffled Dev pairs.</p>
+    <p>Each round, the AI agent reviewed the current Playbook, its Dev accuracy, and the evaluator’s right and wrong calls on every Dev pair, then picked six pairs from a shuffled list to inspect frame by frame.</p>
     <p>Missed pairs exposed blind spots in the rules, while right calls acted as guardrails so fixing one error would not break ten working judgments.</p>
     <p>Once the agent rewrote the Playbook, an independent evaluator tested the new draft across every pair using identical 2 FPS frame sequences.</p>
-    <p>Next round, the agent saw exactly which Dev mistakes its edit cured and which regressions it triggered.</p>
+    <p>Next round, the agent saw the new Playbook’s Dev accuracy and exactly which pairs it now called right or wrong.</p>
     <p>Hidden test scores stayed locked away across all ten rounds, and running the entire Clean Dev loop on Opus 5.5 cost roughly $128 in API calls.</p>
   </section>
 
